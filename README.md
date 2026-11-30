@@ -72,8 +72,8 @@ My Python prototype of the rule confirmed 42 of 42 simulated thefts with no fals
 │   ├── README.md         What the data is, and how to reproduce it
 │   └── VED_LICENSE.txt   Apache 2.0 licence of the source dataset
 └── docs/
-    ├── proposal/         Project proposal (Word and PDF)
-    ├── presentation/     Phase 0 presentation (PowerPoint and PDF)
+    ├── proposal/         Project proposal
+    ├── presentation/     Project presentation
     └── research/         Research log
 ```
 

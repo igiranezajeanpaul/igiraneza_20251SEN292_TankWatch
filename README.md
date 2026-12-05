@@ -88,8 +88,8 @@ https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&viewer-ui=classic&highlight=
 │   └── VED_LICENSE.txt   Apache 2.0 licence of the source dataset
 └── docs/
     ├── business_process/ Phase I business process diagram and explanation (PDF)
-    ├── proposal/         Project proposal (Word and PDF)
-    ├── presentation/     Phase 0 presentation (PowerPoint and PDF)
+    ├── proposal/         Project proposal (PDF)
+    ├── presentation/     Phase 0 presentation (PDF)
     └── research/         Research log
 ```
 

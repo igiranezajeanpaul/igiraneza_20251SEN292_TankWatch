@@ -73,7 +73,6 @@ draw.io (BPMN 2.0, swimlane diagram)
 
 ### Published diagram
 [View the published business process diagram](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&viewer-ui=classic&highlight=0000ff&edit=_blank&layers=1&nav=1&title=TankWatch%20business%20process%20diagram.drawio&dark=auto#Uhttps%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1gUX1bEFaRTdg4-EhYdaaB7jsPxAZCfcX%26export%3Ddownload#%7B%22pageId%22%3A%22CBBmavdwh6vnO-u1GK77%22%7D)
-https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&viewer-ui=classic&highlight=0000ff&edit=_blank&layers=1&nav=1&title=TankWatch%20business%20process%20diagram.drawio&dark=auto#Uhttps%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1gUX1bEFaRTdg4-EhYdaaB7jsPxAZCfcX%26export%3Ddownload#%7B%22pageId%22%3A%22CBBmavdwh6vnO-u1GK77%22%7D
 
 ### Documents
 - [Business process diagram (PDF)](docs/business_process/business_process_diagram.pdf)

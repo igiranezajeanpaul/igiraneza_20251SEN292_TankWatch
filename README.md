@@ -63,6 +63,21 @@ My Python prototype of the rule confirmed 42 of 42 simulated thefts with no fals
 | Triggers | Audit alert status changes, reject invalid refuels, block deleting alerts |
 | Exceptions | Unknown vehicle, missing previous trip, invalid litres, alert already closed |
 
+## Phase I – Business Process Modeling
+
+### Process description
+I modelled the fuel-loss detection and verification process: how TankWatch checks each stop for fuel loss and handles refuel claims. Four actors take part: the driver/vehicle, the fuel sensor/telematics device, the TankWatch system and the fleet manager. A drop of more than 3 litres stays suspected until the vehicle has moved, so the process ends with no loss found, the alert cleared as slope or sensor noise, or the alert confirmed and reviewed by the fleet manager, who also reviews any overstated refuel claim.
+
+### Tool used
+draw.io (BPMN 2.0, swimlane diagram)
+
+### Published diagram
+[View the business process diagram](PASTE YOUR LINK HERE)
+
+### Documents
+- [Business process diagram (PDF)](docs/business_process/business_process_diagram.pdf)
+- [Business process explanation (PDF)](docs/business_process/business_process_explanation.pdf)
+
 ## Repository
 
 ```
@@ -72,8 +87,9 @@ My Python prototype of the rule confirmed 42 of 42 simulated thefts with no fals
 │   ├── README.md         What the data is, and how to reproduce it
 │   └── VED_LICENSE.txt   Apache 2.0 licence of the source dataset
 └── docs/
-    ├── proposal/         Project proposal
-    ├── presentation/     Project presentation
+    ├── business_process/ Phase I business process diagram and explanation (PDF)
+    ├── proposal/         Project proposal (Word and PDF)
+    ├── presentation/     Phase 0 presentation (PowerPoint and PDF)
     └── research/         Research log
 ```
 

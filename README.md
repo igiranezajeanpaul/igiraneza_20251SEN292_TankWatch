@@ -78,16 +78,29 @@ draw.io (BPMN 2.0, swimlane diagram)
 - [Business process diagram (PDF)](docs/business_process/business_process_diagram.pdf)
 - [Business process explanation (PDF)](docs/business_process/business_process_explanation.pdf)
 
+## Phase II – Data Sourcing, Normalization and Logical Design
+
+The raw VED files are in [`data/raw/`](data/raw/), unchanged: one week of sensor readings (285,924 rows, 21–28 February 2018) and the two vehicle files. [`data/dataset_card.md`](data/dataset_card.md) describes them and counts their quality problems, which I will clean in Phase IV.
+
+The design brings the data to Third Normal Form in 9 tables: `engines`, `vehicles`, `trips`, `drive_readings`, `tank_readings`, `refuels`, `alerts`, `audit_log` and `simulated_events`.
+
+- [Normalization, UNF to 3NF, with field mapping](docs/design/normalization.md)
+- [Logical ERD (crow's-foot)](docs/design/erd.png)
+- [Data dictionary](docs/design/data_dictionary.md)
+
 ## Repository
 
 ```
 ├── data/
+│   ├── raw/              Original VED files, exactly as downloaded
 │   ├── processed/        Prepared trip data and simulated tank, refuel and theft records
 │   ├── scripts/          Python scripts to prepare the data and test the rule
+│   ├── dataset_card.md   Source, licence, size and quality counts of the raw data
 │   ├── README.md         What the data is, and how to reproduce it
 │   └── VED_LICENSE.txt   Apache 2.0 licence of the source dataset
 └── docs/
     ├── business_process/ Phase I business process diagram and explanation (PDF)
+    ├── design/           Phase II normalization, ERD and data dictionary
     ├── proposal/         Project proposal (PDF)
     ├── presentation/     Phase 0 presentation (PDF)
     └── research/         Research log

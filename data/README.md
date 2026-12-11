@@ -19,8 +19,8 @@ VED has **no tank level, refuel or theft data**, so I **simulate** them with a s
 | `refuels_SIMULATED.csv` | 19 | Simulated |
 | `ground_truth_SIMULATED.csv` | 127 | Simulated events, used only to score the detection rule |
 
-I changed the original data: I selected cars and columns, dropped GPS, and summarised the records into trips.
-No file here contains GPS positions, names or number plates.
+The files in `processed/` are changed: I selected cars and columns, dropped GPS, and summarised the records into trips.
+No file in `processed/` contains GPS positions, names or number plates. The unchanged originals are in `raw/` and are described in [`dataset_card.md`](dataset_card.md).
 
 ## Columns
 - `vehicles`: vehicle_id, engine, generalized_weight_lb, tank_capacity_l_ASSUMED

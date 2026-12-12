@@ -112,6 +112,7 @@ Cars 484 and 557 both have a `6-FI 3.5L` engine, and in the full static file 48 
 |---|---|---|---|---|
 | 1 | 4-FI 1.5L | 4 | FI | 1.5 |
 | 2 | 6-FI 3.5L | 6 | FI | 3.5 |
+| 3 | 4-FI 2.4L | 4 | FI | 2.4 |
 
 **VEHICLES**, key vehicle_id
 
@@ -120,6 +121,7 @@ Cars 484 and 557 both have a `6-FI 3.5L` engine, and in the full static file 48 
 | 484 | 2 | ICE | NO DATA | 3500 | 50 |
 | 531 | 1 | ICE | 5-SP AUTOMATIC | 2500 | 50 |
 | 557 | 2 | ICE | NO DATA | 4500 | 50 |
+| 575 | 3 | ICE | NO DATA | 4000 | 50 |
 
 I also give trips a single-column key, `trip_id`, and keep the VED trip number as a unique column together with the car. Other tables then point to a trip with one column instead of two.
 

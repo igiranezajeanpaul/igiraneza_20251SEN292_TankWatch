@@ -88,6 +88,17 @@ The design brings the data to Third Normal Form in 9 tables: `engines`, `vehicle
 - [Logical ERD (crow's-foot)](docs/design/erd.png)
 - [Data dictionary](docs/design/data_dictionary.md)
 
+## Phase III – Database (PDB) Creation
+
+TankWatch runs in its own pluggable database on Oracle Database 21c (container ORCL): `mon_20251sen292_igiraneza_t_db`. The project name is shortened to `t` because the full name would be over 30 characters.
+
+- Admin user `igiraneza_admin`, with the DBA role inside the PDB
+- Tablespaces `tankwatch_data`, `tankwatch_idx` and `tankwatch_temp`, with the sizes and growth limits set in the instructions
+- ARCHIVELOG mode enabled on my own installation. It is a container (CDB) setting, because all PDBs share the same redo logs; the explanation is in `04_archive_log.sql`
+- EM Express on port 5592
+
+Scripts and running order: [`database/setup/`](database/setup/). Evidence: [`screenshots/`](screenshots/).
+
 ## Repository
 
 ```
@@ -98,12 +109,15 @@ The design brings the data to Third Normal Form in 9 tables: `engines`, `vehicle
 │   ├── dataset_card.md   Source, licence, size and quality counts of the raw data
 │   ├── README.md         What the data is, and how to reproduce it
 │   └── VED_LICENSE.txt   Apache 2.0 licence of the source dataset
-└── docs/
-    ├── business_process/ Phase I business process diagram and explanation (PDF)
-    ├── design/           Phase II normalization, ERD and data dictionary
-    ├── proposal/         Project proposal (PDF)
-    ├── presentation/     Phase 0 presentation (PDF)
-    └── research/         Research log
+├── database/
+│   └── setup/            Phase III SQL scripts, 01 to 05
+├── docs/
+│   ├── business_process/ Phase I business process diagram and explanation (PDF)
+│   ├── design/           Phase II normalization, ERD and data dictionary
+│   ├── proposal/         Project proposal (PDF)
+│   ├── presentation/     Phase 0 presentation (PDF)
+│   └── research/         Research log
+└── screenshots/          Phase III evidence: EM Express and query output
 ```
 
 ## References

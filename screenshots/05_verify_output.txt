@@ -1,0 +1,84 @@
+SQL>
+SQL> COLUMN connected_user FORMAT A20
+SQL> COLUMN pdb_name FORMAT A32
+SQL> SELECT USER                              AS connected_user,
+  2         SYS_CONTEXT('USERENV', 'CON_NAME') AS pdb_name,
+  3         TO_CHAR(SYSDATE, 'DD-MON-YYYY HH24:MI:SS') AS checked_at
+  4  FROM   dual;
+
+CONNECTED_USER       PDB_NAME                         CHECKED_AT
+-------------------- -------------------------------- -----------------------------
+IGIRANEZA_ADMIN      MON_20251SEN292_IGIRANEZA_T_DB   12-DEC-2026 16:00:21
+
+SQL>
+SQL> COLUMN name FORMAT A32
+SQL> SELECT con_id, name, open_mode, restricted
+  2  FROM   v$pdbs;
+
+    CON_ID NAME                             OPEN_MODE  RES
+---------- -------------------------------- ---------- ---
+         5 MON_20251SEN292_IGIRANEZA_T_DB   READ WRITE NO
+
+SQL>
+SQL> COLUMN username FORMAT A20
+SQL> COLUMN default_tablespace FORMAT A20
+SQL> COLUMN temporary_tablespace FORMAT A20
+SQL> SELECT username, default_tablespace, temporary_tablespace, account_status
+  2  FROM   dba_users
+  3  WHERE  username = 'IGIRANEZA_ADMIN';
+
+USERNAME             DEFAULT_TABLESPACE   TEMPORARY_TABLESPACE ACCOUNT_STATUS
+-------------------- -------------------- -------------------- --------------------------------
+IGIRANEZA_ADMIN      TANKWATCH_DATA       TANKWATCH_TEMP       OPEN
+
+SQL>
+SQL> COLUMN tablespace_name FORMAT A20
+SQL> SELECT tablespace_name,
+  2         CASE max_bytes WHEN -1 THEN 'UNLIMITED' ELSE TO_CHAR(max_bytes) END AS quota
+  3  FROM   dba_ts_quotas
+  4  WHERE  username = 'IGIRANEZA_ADMIN'
+  5  ORDER  BY tablespace_name;
+
+TABLESPACE_NAME      QUOTA
+-------------------- ----------------------------------------
+TANKWATCH_DATA       UNLIMITED
+TANKWATCH_IDX        UNLIMITED
+
+SQL>
+SQL> COLUMN autoextensible FORMAT A14
+SQL> SELECT f.tablespace_name,
+  2         ROUND(f.bytes / 1048576)                       AS size_mb,
+  3         f.autoextensible,
+  4         ROUND(f.increment_by * t.block_size / 1048576) AS next_mb,
+  5         ROUND(f.maxbytes / 1048576)                    AS max_mb
+  6  FROM   dba_data_files f
+  7  JOIN   dba_tablespaces t ON t.tablespace_name = f.tablespace_name
+  8  WHERE  f.tablespace_name LIKE 'TANKWATCH%'
+  9  UNION ALL
+ 10  SELECT f.tablespace_name,
+ 11         ROUND(f.bytes / 1048576),
+ 12         f.autoextensible,
+ 13         ROUND(f.increment_by * t.block_size / 1048576),
+ 14         ROUND(f.maxbytes / 1048576)
+ 15  FROM   dba_temp_files f
+ 16  JOIN   dba_tablespaces t ON t.tablespace_name = f.tablespace_name
+ 17  WHERE  f.tablespace_name LIKE 'TANKWATCH%'
+ 18  ORDER  BY 1;
+
+TABLESPACE_NAME         SIZE_MB AUTOEXTENSIBLE    NEXT_MB     MAX_MB
+-------------------- ---------- -------------- ---------- ----------
+TANKWATCH_DATA              100 YES                    10       1024
+TANKWATCH_IDX                50 YES                    10        500
+TANKWATCH_TEMP               50 YES                    10        500
+
+SQL>
+SQL> COLUMN db_name FORMAT A10
+SQL> SELECT name AS db_name, log_mode
+  2  FROM   v$database;
+
+DB_NAME    LOG_MODE
+---------- ------------
+ORCL       ARCHIVELOG
+
+SQL>
+SQL> SPOOL OFF

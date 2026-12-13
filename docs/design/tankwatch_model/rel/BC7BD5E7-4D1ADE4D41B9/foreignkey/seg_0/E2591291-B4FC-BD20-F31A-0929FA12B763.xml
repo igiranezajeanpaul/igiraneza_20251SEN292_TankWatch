@@ -1,0 +1,20 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="E2591291-B4FC-BD20-F31A-0929FA12B763" containerWithKeyObject="AB20FFBD-666C-59C4-31E0-B2B03654BA43" localFKIndex="0D10AA21-E379-58C0-4C53-BAD040C8F06B" name="FK_REFUELS_TRIPS">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>FK_REFUELS_TRIPS</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>22FE3C65-F7DF-155D-9F9A-C4A921CEBDBE</importedID>
+<referredTableLongName>IGIRANEZA_ADMIN.TRIPS</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>E0BAE8A5-F788-90E7-AAEB-DB408B229899</referredTableID>
+<keyObject>DDE38945-E8A2-D272-B6F9-B60844790AA4</keyObject>
+<referredKeyID>DDE38945-E8A2-D272-B6F9-B60844790AA4</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>TRIP_ID</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

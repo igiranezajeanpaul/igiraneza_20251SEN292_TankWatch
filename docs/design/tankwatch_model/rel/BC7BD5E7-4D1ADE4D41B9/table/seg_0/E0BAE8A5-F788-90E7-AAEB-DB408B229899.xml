@@ -1,0 +1,191 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="E0BAE8A5-F788-90E7-AAEB-DB408B229899" schemaObject="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F" name="TRIPS">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>TRIPS</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>F2074E6C-C130-2556-BB95-9882A9108852</importedID>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="TRIP_ID" id="DFCDC4FA-1A90-4B38-333B-C1F7E9A7DD8C">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>TRIPS</sourceObjSchema>
+<sourceObjName>TRIP_ID</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>BA3B743D-0ADA-54EB-467A-C9383B1C21C4</importedID>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<defaultValue>&quot;IGIRANEZA_ADMIN&quot;.&quot;TRIPS_SEQ&quot;.&quot;NEXTVAL&quot;</defaultValue>
+<ownDataTypeParameters>,10,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_TRIPS_TRIP_ID</notNullConstraintName>
+</Column>
+<Column name="VEHICLE_ID" id="16B9C7AD-58FB-85CE-BE3A-18EE83265933">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>TRIPS</sourceObjSchema>
+<sourceObjName>VEHICLE_ID</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>B75F96EB-13F3-B5DB-39DD-2F9F9CA87331</importedID>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>6</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<ownDataTypeParameters>,6,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_TRIPS_VEHICLE_ID</notNullConstraintName>
+<associations>
+<colAssociation fkAssociation="EC14016C-2E6B-F0AF-7BF3-2C04BB49DE86" referredColumn="5D25B1F9-12FE-868D-7DA9-863A107DAAA6"/>
+</associations>
+</Column>
+<Column name="VED_TRIP_NO" id="83BC7A1F-63A8-F3F8-6A67-75D5A897D1F3">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>TRIPS</sourceObjSchema>
+<sourceObjName>VED_TRIP_NO</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>F9F49C5B-8F56-33D6-0C68-7E5150169208</importedID>
+<constraintName>CK_TRIPS_VED_TRIP_NO</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>6</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="ved_trip_no &gt; 0"/>
+<implementationDef dbType="Oracle Database 21c" definition="ved_trip_no &gt; 0"/>
+</checkConstraint>
+<ownDataTypeParameters>,6,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_TRIPS_VED_TRIP_NO</notNullConstraintName>
+</Column>
+<Column name="START_TIME" id="5633612C-14FE-08B8-FC72-30660ABBDDDA">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>TRIPS</sourceObjSchema>
+<sourceObjName>START_TIME</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>6CB8799D-E45A-CFC4-78B9-8705F571FBCF</importedID>
+<constraintName>CK_TRIPS_START_TIME</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<dataTypeSize>7</dataTypeSize>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="start_time &gt;= DATE &apos;2017-11-01&apos;"/>
+<implementationDef dbType="Oracle Database 21c" definition="start_time &gt;= DATE &apos;2017-11-01&apos;"/>
+</checkConstraint>
+<ownDataTypeParameters>7,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_TRIPS_START_TIME</notNullConstraintName>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="DDE38945-E8A2-D272-B6F9-B60844790AA4" name="PK_TRIPS">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>PK_TRIPS</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>22D94A9A-B262-326A-CF5C-ACBD4B03F78D</importedID>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="DFCDC4FA-1A90-4B38-333B-C1F7E9A7DD8C"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="1D3EA035-F8C5-5A18-875D-8FC43B6C49D4" name="UQ_TRIPS_VEHICLE_TRIP">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>UQ_TRIPS_VEHICLE_TRIP</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>E6B59E2A-2B32-1F85-B2A4-F6A9C262A212</importedID>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="16B9C7AD-58FB-85CE-BE3A-18EE83265933"/>
+<colUsage columnID="83BC7A1F-63A8-F3F8-6A67-75D5A897D1F3"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="7F206414-4E61-25C6-65CC-055C7D61312F" schemaObject="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F" name="IDX_TRIPS_START_DAY">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>IDX_TRIPS_START_DAY</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>7434A014-2299-33AA-429F-5340BD91A981</importedID>
+<indexExpression>TRUNC(&quot;START_TIME&quot;)</indexExpression>
+<isSurrogateKey>false</isSurrogateKey>
+</ind_PK_UK>
+<ind_PK_UK id="9B25A442-51B2-7E13-258C-08E82D1D49F7" schemaObject="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F" name="IDX_TRIPS_START_TIME">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>IDX_TRIPS_START_TIME</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>2277D485-6EC0-21AB-7AED-6CB97DB5F239</importedID>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="5633612C-14FE-08B8-FC72-30660ABBDDDA"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="10338289-457A-38B8-90DC-FDC2ED178A95" schemaObject="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F" name="PK_TRIPS">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>PK_TRIPS</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>8178BF19-D61C-E2E7-29FA-0001CB0EF768</importedID>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="DFCDC4FA-1A90-4B38-333B-C1F7E9A7DD8C"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="6AA30CAA-4B15-520E-83FA-FDE7670F8C43" schemaObject="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F" name="UQ_TRIPS_VEHICLE_TRIP">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>UQ_TRIPS_VEHICLE_TRIP</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>6B7A6D06-027B-83DF-0575-7B4A635C0575</importedID>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="16B9C7AD-58FB-85CE-BE3A-18EE83265933"/>
+<colUsage columnID="83BC7A1F-63A8-F3F8-6A67-75D5A897D1F3"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="6EBCC8D9-07B5-A567-3AE3-9E11FB35EBE1" name="FK_TRIPS_VEHICLES">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="16B9C7AD-58FB-85CE-BE3A-18EE83265933"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

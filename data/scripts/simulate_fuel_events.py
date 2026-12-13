@@ -1,22 +1,21 @@
-"""TankWatch: build trips from real VED records, then add SIMULATED tank, refuel and theft data.
+# Name: Igiraneza Jean Paul
+# Student ID: 20251SEN292
+# Group: mon
+# Project: TankWatch (vehicle fuel theft detection)
 
-Usage:  python simulate_fuel_events.py VED_week_file.csv [more files ...]
-Needs:  pip install pandas
-Give it petrol (ICE) vehicles; hybrids and EVs are not modelled separately.
-"""
 import random
 import sys
 
 import pandas as pd
 
-SEED = 42                    # same seed = same results
-TANK_L = 50.0                # assumed tank size
+SEED = 42
+TANK_L = 50.0
 REFUEL_BELOW_L = 12.0
-THEFT_CHANCE = 0.05          # per parked gap
-OVERSTATE_CHANCE = 0.10      # per refuel
-NOISE_L = 0.5                # sensor noise, +/- litres
-SLOPE_CHANCE = 0.10          # parked on a hill: sensor reads low, nothing is missing
-AFR, PETROL_G_PER_L = 14.08, 750.0   # AFR from the VED paper; density is an assumption
+THEFT_CHANCE = 0.05
+OVERSTATE_CHANCE = 0.10
+NOISE_L = 0.5
+SLOPE_CHANCE = 0.10
+AFR, PETROL_G_PER_L = 14.08, 750.0
 
 
 def build_trips(files):
@@ -30,7 +29,7 @@ def build_trips(files):
                 + fill("Long Term Fuel Trim Bank 1[%]").fillna(0))
         from_maf = fill("MAF[g/sec]") * (1 + trim / 100) / AFR * 3600 / PETROL_G_PER_L
         rate = fill("Fuel Rate[L/hr]").fillna(from_maf)
-        if rate.notna().mean() < 0.8:        # too little fuel data: skip the trip
+        if rate.notna().mean() < 0.8:
             continue
         km = (fill("Vehicle Speed[km/h]").fillna(0) * hours).sum()
         rows.append((veh, trip, g["DayNum"].iloc[0], round(km, 3),
@@ -63,7 +62,7 @@ def simulate(trips, seed=SEED):
                 error = round(rnd.uniform(4, min(8, level)), 2)
                 parked = level - error
                 truth.append((veh, t.trip_id, "SLOPE_FALSE_DROP", error))
-            start = level                # settled reading, after moving to level ground
+            start = level
             level = max(level - t.fuel_used_l, 0)
             readings.append((veh, t.trip_id, noisy(parked), noisy(start), noisy(level), "SIMULATED"))
     return (

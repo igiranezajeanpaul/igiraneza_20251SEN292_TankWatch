@@ -1,0 +1,170 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="59D05553-0946-DA4D-152A-DCA3219DD5C1" schemaObject="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F" name="ENGINES">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>ENGINES</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>7D747B27-6CE9-29EC-3524-000B99EB0D2D</importedID>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="ENGINE_ID" id="80B89300-89A5-2CDA-470A-36C73757FC15">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>ENGINES</sourceObjSchema>
+<sourceObjName>ENGINE_ID</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>C054F1CE-478E-291D-1D18-EBEFFBE9F9C9</importedID>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<defaultValue>&quot;IGIRANEZA_ADMIN&quot;.&quot;ENGINES_SEQ&quot;.&quot;NEXTVAL&quot;</defaultValue>
+<ownDataTypeParameters>,10,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_ENGINES_ENGINE_ID</notNullConstraintName>
+</Column>
+<Column name="ENGINE_SPEC" id="D19E91E5-F720-93A6-3444-261391849994">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>ENGINES</sourceObjSchema>
+<sourceObjName>ENGINE_SPEC</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>10CDD44F-44B1-C8AD-0395-BCB150AC6023</importedID>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>40 BYTE</dataTypeSize>
+<ownDataTypeParameters>40 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_ENGINES_ENGINE_SPEC</notNullConstraintName>
+</Column>
+<Column name="CYLINDERS" id="3F767A80-D8FD-65E2-B107-A11445B3599A">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>ENGINES</sourceObjSchema>
+<sourceObjName>CYLINDERS</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>B9F40790-569C-7DD2-E08D-5E5D919C2FA4</importedID>
+<constraintName>CK_ENGINES_CYLINDERS</constraintName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>2</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<ownDataTypeParameters>,2,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>1</beginValue>
+<endValue>16</endValue>
+</rangeDef>
+</listOfRanges>
+</Column>
+<Column name="FUEL_SYSTEM" id="A39C5366-47F8-BE5F-AFDA-FE339670D8C7">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>ENGINES</sourceObjSchema>
+<sourceObjName>FUEL_SYSTEM</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>53A2FA9F-0BBA-971E-F046-192D41CDF739</importedID>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20 BYTE</dataTypeSize>
+<ownDataTypeParameters>20 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="DISPLACEMENT_L" id="873A72D8-DD51-34C8-DC46-9FAD78AE2EAC">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>ENGINES</sourceObjSchema>
+<sourceObjName>DISPLACEMENT_L</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>72189459-F497-4D80-1944-1D01A33EDF85</importedID>
+<constraintName>CK_ENGINES_DISPLACEMENT_L</constraintName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>3</dataTypePrecision>
+<dataTypeScale>1</dataTypeScale>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="displacement_l &gt; 0 AND displacement_l &lt;= 10"/>
+<implementationDef dbType="Oracle Database 21c" definition="displacement_l &gt; 0 AND displacement_l &lt;= 10"/>
+</checkConstraint>
+<ownDataTypeParameters>,3,1</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="59C3910F-B437-4D13-458F-953DAC0A7572" name="PK_ENGINES">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>PK_ENGINES</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>26B4FE8A-689A-9C7A-2072-ACC964B5DCE3</importedID>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="80B89300-89A5-2CDA-470A-36C73757FC15"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="F2C6A613-8FA9-7DB7-2F5A-CC7A8D17B5E3" name="UQ_ENGINES_ENGINE_SPEC">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>UQ_ENGINES_ENGINE_SPEC</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>1A53B84C-CFC8-6FEE-B45A-C646C7032656</importedID>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="D19E91E5-F720-93A6-3444-261391849994"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="1C42DB4A-179F-34BC-E2CA-FE485E1BAE78" schemaObject="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F" name="PK_ENGINES">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>PK_ENGINES</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>8ED18374-F2BC-6FEE-EB5D-2AA1F182055E</importedID>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="80B89300-89A5-2CDA-470A-36C73757FC15"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="A06964A3-B4F4-4169-C6FE-B199D1BAE007" schemaObject="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F" name="UQ_ENGINES_ENGINE_SPEC">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>UQ_ENGINES_ENGINE_SPEC</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>B0FA92A0-1091-714B-A8A6-4157DB354087</importedID>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="D19E91E5-F720-93A6-3444-261391849994"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

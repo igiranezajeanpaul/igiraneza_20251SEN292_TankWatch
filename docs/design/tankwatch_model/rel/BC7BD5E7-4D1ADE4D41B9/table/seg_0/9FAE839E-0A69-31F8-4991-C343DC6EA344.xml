@@ -1,0 +1,190 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="9FAE839E-0A69-31F8-4991-C343DC6EA344" schemaObject="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F" name="TANK_READINGS">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>TANK_READINGS</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>87BC17F5-4B33-3CBE-868B-4DE8A68E28D9</importedID>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="TANK_READING_ID" id="6A2DCE79-6EF0-CC6C-5E6F-D57208B22145">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>TANK_READINGS</sourceObjSchema>
+<sourceObjName>TANK_READING_ID</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>997C6B95-F26D-5707-53DF-E01854E68945</importedID>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<defaultValue>&quot;IGIRANEZA_ADMIN&quot;.&quot;TANK_READINGS_SEQ&quot;.&quot;NEXTVAL&quot;</defaultValue>
+<ownDataTypeParameters>,10,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_TANK_READINGS_TANK_READING_ID</notNullConstraintName>
+</Column>
+<Column name="TRIP_ID" id="580210DD-7E28-2D1F-104D-7F88829AA6C3">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>TANK_READINGS</sourceObjSchema>
+<sourceObjName>TRIP_ID</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>E27C36DF-1135-1059-AB56-8F8D4DFD373D</importedID>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<ownDataTypeParameters>,10,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_TANK_READINGS_TRIP_ID</notNullConstraintName>
+<associations>
+<colAssociation fkAssociation="9E2DEB62-CAA7-FEFF-107C-229AA96280DA" referredColumn="DFCDC4FA-1A90-4B38-333B-C1F7E9A7DD8C"/>
+</associations>
+</Column>
+<Column name="READING_POINT" id="738A2713-5A12-0F36-09BE-675A3778DA9B">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>TANK_READINGS</sourceObjSchema>
+<sourceObjName>READING_POINT</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>367CCE1C-6A0A-6DB1-DA7E-6921B3760DFB</importedID>
+<constraintName>CK_TANK_READINGS_READING_POINT</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>10 BYTE</dataTypeSize>
+<listOfValues>
+<valueDef value="&apos;END&apos;" description=""/>
+<valueDef value="&apos;PARKED&apos;" description=""/>
+<valueDef value="&apos;SETTLED&apos;" description=""/>
+</listOfValues>
+<ownDataTypeParameters>10 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_TANK_READINGS_READING_POINT</notNullConstraintName>
+</Column>
+<Column name="LEVEL_L" id="841AE2F8-74E3-9738-9C6C-2E8D5F7BC6C4">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>TANK_READINGS</sourceObjSchema>
+<sourceObjName>LEVEL_L</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>B759FF18-99C5-9E04-9AA0-19D4263B49B5</importedID>
+<constraintName>CK_TANK_READINGS_LEVEL_L</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>5</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="level_l &gt;= 0"/>
+<implementationDef dbType="Oracle Database 21c" definition="level_l &gt;= 0"/>
+</checkConstraint>
+<ownDataTypeParameters>,5,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_TANK_READINGS_LEVEL_L</notNullConstraintName>
+</Column>
+<Column name="DATA_SOURCE" id="D1C59D3C-53F0-8145-825C-A271DF2BE567">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>TANK_READINGS</sourceObjSchema>
+<sourceObjName>DATA_SOURCE</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>DA4228FB-1D08-8A4B-0073-5A4F78B2FA4D</importedID>
+<constraintName>CK_TANK_READINGS_DATA_SOURCE</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>10 BYTE</dataTypeSize>
+<listOfValues>
+<valueDef value="&apos;SENSOR&apos;" description=""/>
+<valueDef value="&apos;SIMULATED&apos;" description=""/>
+</listOfValues>
+<defaultValue>&apos;SIMULATED&apos;</defaultValue>
+<ownDataTypeParameters>10 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_TANK_READINGS_DATA_SOURCE</notNullConstraintName>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="6BF41942-7CA5-6652-B5DC-6A9EED986DF9" name="PK_TANK_READINGS">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>PK_TANK_READINGS</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>1229526C-CAAD-A66E-12F5-5BACDC9F2D1B</importedID>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="6A2DCE79-6EF0-CC6C-5E6F-D57208B22145"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="3F3CE1DE-71EB-031E-5DDE-08B8C33FE275" name="UQ_TANK_READINGS_TRIP_POINT">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>UQ_TANK_READINGS_TRIP_POINT</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>7EC845BF-77F0-BC1C-B963-771BBB74C3BB</importedID>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="580210DD-7E28-2D1F-104D-7F88829AA6C3"/>
+<colUsage columnID="738A2713-5A12-0F36-09BE-675A3778DA9B"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="70DE90E8-97D3-6C68-FB74-00E4D10233D2" schemaObject="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F" name="PK_TANK_READINGS">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>PK_TANK_READINGS</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>8122D0B1-F974-2A9D-12E6-8BE91C64B903</importedID>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="6A2DCE79-6EF0-CC6C-5E6F-D57208B22145"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="9AEAE5D2-ADA1-08E1-D97B-89332387E26A" schemaObject="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F" name="UQ_TANK_READINGS_TRIP_POINT">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>UQ_TANK_READINGS_TRIP_POINT</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>77C6F333-C716-97F3-951C-3D1B75BDC603</importedID>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="580210DD-7E28-2D1F-104D-7F88829AA6C3"/>
+<colUsage columnID="738A2713-5A12-0F36-09BE-675A3778DA9B"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="D280444A-9BE6-4147-E4E9-AA5E6E664CD6" name="FK_TANK_READINGS_TRIPS">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="580210DD-7E28-2D1F-104D-7F88829AA6C3"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

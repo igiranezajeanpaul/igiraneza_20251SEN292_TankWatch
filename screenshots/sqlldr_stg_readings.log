@@ -1,0 +1,71 @@
+
+SQL*Loader: Release 21.0.0.0.0 - Production on Sat Dec 12 21:38:15 2026
+Version 21.3.0.0.0
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Control File:   stg_readings.ctl
+Data File:      ..\..\..\data\raw\VED_180221_week.csv
+  File processing option string: "STR '\n'"
+  Bad File:     C:\Users\IGIRA_~1\AppData\Local\Temp\stg_readings.bad
+  Discard File:  none specified
+ 
+ (Allow all discards)
+
+Number to load: ALL
+Number to skip: 1
+Errors allowed: 0
+Bind array:     250 rows, maximum of 1048576 bytes
+Continuation:    none specified
+Path used:      Conventional
+
+Table STG_READINGS, loaded from every logical record.
+Insert option in effect for this table: TRUNCATE
+TRAILING NULLCOLS option in effect
+
+   Column Name                  Position   Len  Term Encl Datatype
+------------------------------ ---------- ----- ---- ---- ---------------------
+DAY_NUM                             FIRST    40   ,       CHARACTER            
+VEH_ID                               NEXT    40   ,       CHARACTER            
+TRIP                                 NEXT    40   ,       CHARACTER            
+TIMESTAMP_MS                         NEXT    40   ,       CHARACTER            
+LATITUDE                             NEXT    40   ,       CHARACTER            
+LONGITUDE                            NEXT    40   ,       CHARACTER            
+VEHICLE_SPEED                        NEXT    40   ,       CHARACTER            
+MAF                                  NEXT    40   ,       CHARACTER            
+ENGINE_RPM                           NEXT    40   ,       CHARACTER            
+ABSOLUTE_LOAD                        NEXT    40   ,       CHARACTER            
+OAT                                  NEXT    40   ,       CHARACTER            
+FUEL_RATE                            NEXT    40   ,       CHARACTER            
+AC_POWER_KW                          NEXT    40   ,       CHARACTER            
+AC_POWER_W                           NEXT    40   ,       CHARACTER            
+HEATER_POWER_W                       NEXT    40   ,       CHARACTER            
+HV_BATT_CURRENT                      NEXT    40   ,       CHARACTER            
+HV_BATT_SOC                          NEXT    40   ,       CHARACTER            
+HV_BATT_VOLTAGE                      NEXT    40   ,       CHARACTER            
+STFT_B1                              NEXT    40   ,       CHARACTER            
+STFT_B2                              NEXT    40   ,       CHARACTER            
+LTFT_B1                              NEXT    40   ,       CHARACTER            
+LTFT_B2                              NEXT    40   ,       CHARACTER            
+
+
+Table STG_READINGS:
+  285924 Rows successfully loaded.
+  0 Rows not loaded due to data errors.
+  0 Rows not loaded because all WHEN clauses were failed.
+  0 Rows not loaded because all fields were null.
+
+
+Space allocated for bind array:                 231000 bytes(250 rows)
+Read   buffer bytes: 1048576
+
+Total logical records skipped:          1
+Total logical records read:        285924
+Total logical records rejected:         0
+Total logical records discarded:        0
+
+Run began on Sat Dec 12 21:38:15 2026
+Run ended on Sat Dec 12 21:38:21 2026
+
+Elapsed time was:     00:00:06.22
+CPU time was:         00:00:01.78

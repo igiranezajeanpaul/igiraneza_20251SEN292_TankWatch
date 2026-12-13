@@ -1,0 +1,209 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="915F4778-5561-9FA4-C973-8076F11FBE56" schemaObject="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F" name="DRIVE_READINGS">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>DRIVE_READINGS</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>BC054B8E-BD31-AC97-2B48-E37D721F12B4</importedID>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="TRIP_ID" id="043071EB-1F46-8DB0-DB94-360B86F38EDC">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>DRIVE_READINGS</sourceObjSchema>
+<sourceObjName>TRIP_ID</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>FC6AE57E-CF36-C152-CC2D-01E43E897EAD</importedID>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<ownDataTypeParameters>,10,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_DRIVE_READINGS_TRIP_ID</notNullConstraintName>
+<associations>
+<colAssociation fkAssociation="12001807-ABD9-9628-340C-2419EC357CB4" referredColumn="DFCDC4FA-1A90-4B38-333B-C1F7E9A7DD8C"/>
+</associations>
+</Column>
+<Column name="OFFSET_MS" id="23DA39F5-47B2-C4F9-11DC-988765ADE127">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>DRIVE_READINGS</sourceObjSchema>
+<sourceObjName>OFFSET_MS</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>7662DA0A-83BF-91E4-F67E-3EDD382C9834</importedID>
+<constraintName>CK_DRIVE_READINGS_OFFSET_MS</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>9</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="offset_ms &gt;= 0"/>
+<implementationDef dbType="Oracle Database 21c" definition="offset_ms &gt;= 0"/>
+</checkConstraint>
+<ownDataTypeParameters>,9,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_DRIVE_READINGS_OFFSET_MS</notNullConstraintName>
+</Column>
+<Column name="SPEED_KMH" id="CB8244C6-AB25-A1CF-AFF4-ABE82CA79405">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>DRIVE_READINGS</sourceObjSchema>
+<sourceObjName>SPEED_KMH</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>3982D614-49C5-D027-499C-4E5D92057505</importedID>
+<constraintName>CK_DRIVE_READINGS_SPEED_KMH</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>5</dataTypePrecision>
+<dataTypeScale>1</dataTypeScale>
+<ownDataTypeParameters>,5,1</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_DRIVE_READINGS_SPEED_KMH</notNullConstraintName>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>0</beginValue>
+<endValue>250</endValue>
+</rangeDef>
+</listOfRanges>
+</Column>
+<Column name="MAF_GPS" id="BA9FC921-CBE2-B84A-20BC-EE18CF377CF4">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>DRIVE_READINGS</sourceObjSchema>
+<sourceObjName>MAF_GPS</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>644658C7-F236-7276-9A8C-F31487D5B56A</importedID>
+<constraintName>CK_DRIVE_READINGS_MAF_GPS</constraintName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>7</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="maf_gps &gt;= 0"/>
+<implementationDef dbType="Oracle Database 21c" definition="maf_gps &gt;= 0"/>
+</checkConstraint>
+<ownDataTypeParameters>,7,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="STFT_BANK1_PCT" id="BB49EA9A-F733-1AED-DB4D-ADF2CA491562">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>DRIVE_READINGS</sourceObjSchema>
+<sourceObjName>STFT_BANK1_PCT</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>40122E4B-3A42-E7C5-4588-B63B359AE4AF</importedID>
+<constraintName>CK_DRIVE_READINGS_STFT</constraintName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>6</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<ownDataTypeParameters>,6,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>-100</beginValue>
+<endValue>100</endValue>
+</rangeDef>
+</listOfRanges>
+</Column>
+<Column name="LTFT_BANK1_PCT" id="48575BD7-4EDD-214A-7596-BB832F0E40E5">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>DRIVE_READINGS</sourceObjSchema>
+<sourceObjName>LTFT_BANK1_PCT</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>86D75DB0-8720-BB0A-9086-6AFF0297EBD7</importedID>
+<constraintName>CK_DRIVE_READINGS_LTFT</constraintName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>6</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<ownDataTypeParameters>,6,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>-100</beginValue>
+<endValue>100</endValue>
+</rangeDef>
+</listOfRanges>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="5BA8771B-4E23-9811-A443-F03FC48565CF" name="PK_DRIVE_READINGS">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>PK_DRIVE_READINGS</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>6342C6F2-56FE-592C-2058-DE7B7DB1750C</importedID>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="043071EB-1F46-8DB0-DB94-360B86F38EDC"/>
+<colUsage columnID="23DA39F5-47B2-C4F9-11DC-988765ADE127"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="5AB25040-9417-F1C7-8F63-903309065E38" schemaObject="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F" name="IDX_DRIVE_READINGS_SPEED_KMH">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>IDX_DRIVE_READINGS_SPEED_KMH</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>3DA78976-F773-1F72-E037-64F4D84BC72B</importedID>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="CB8244C6-AB25-A1CF-AFF4-ABE82CA79405"/>
+<colUsage columnID="043071EB-1F46-8DB0-DB94-360B86F38EDC"/>
+<colUsage columnID="23DA39F5-47B2-C4F9-11DC-988765ADE127"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="170F96DE-24AE-3DA2-3456-2C9F137BC8A9" schemaObject="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F" name="PK_DRIVE_READINGS">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>PK_DRIVE_READINGS</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>C3F2C290-78F5-51F8-CFD2-64D3B6C6B81C</importedID>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="043071EB-1F46-8DB0-DB94-360B86F38EDC"/>
+<colUsage columnID="23DA39F5-47B2-C4F9-11DC-988765ADE127"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="D01938D6-64CA-CD54-7911-C05C9F3D192A" name="FK_DRIVE_READINGS_TRIPS">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="043071EB-1F46-8DB0-DB94-360B86F38EDC"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

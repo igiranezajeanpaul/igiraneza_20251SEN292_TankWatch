@@ -1,0 +1,20 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="F60D36F6-A505-2643-5396-46EF5A1EFDA1" containerWithKeyObject="A35377F3-60F1-13FD-011E-49DFDA5F5AD2" localFKIndex="79286CA7-9740-1256-808E-42C6F525FC1E" name="FK_ALERTS_REFUELS">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>FK_ALERTS_REFUELS</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>0EE3344D-7C88-7FB0-B699-6D58469E29D8</importedID>
+<referredTableLongName>IGIRANEZA_ADMIN.REFUELS</referredTableLongName>
+<deleteRule>SET NULL</deleteRule>
+<referredTableID>AB20FFBD-666C-59C4-31E0-B2B03654BA43</referredTableID>
+<keyObject>A4D66045-0103-480B-C0DA-B16AF2EE1713</keyObject>
+<referredKeyID>A4D66045-0103-480B-C0DA-B16AF2EE1713</referredKeyID>
+<mandatory>false</mandatory>
+<refColNames>REFUEL_ID</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

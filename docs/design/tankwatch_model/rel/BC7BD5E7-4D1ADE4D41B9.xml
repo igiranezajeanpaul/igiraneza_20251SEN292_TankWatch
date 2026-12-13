@@ -1,0 +1,15 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<relationalModel class="oracle.dbtools.crest.model.design.relational.RelationalDesign" name="Relational_1" id="BC7BD5E7-8503-E6F0-6966-4D1ADE4D41B9" mainViewID="85BD9657-E0DC-D708-8650-CFF5C0EC0786">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:39:29 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+<selectedRDBMSSite>01F6E6D1-21D0-CFBD-ABDD-3988D1813575</selectedRDBMSSite>
+<importConnectionStamps>
+<importConnectionStamp class="oracle.dbtools.crest.imports.DBConnectionStamp">
+<connName>TankWatch Admin</connName>
+<connUser>igiraneza_admin</connUser>
+<connType>1</connType>
+</importConnectionStamp>
+</importConnectionStamps>
+</relationalModel>

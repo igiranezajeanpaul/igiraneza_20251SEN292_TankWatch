@@ -43,3 +43,19 @@ python ../scripts/simulate_fuel_events.py ved_5cars.csv
 python ../scripts/check_rule.py .
 ```
 The shell expands `*` on Linux, macOS and Git Bash. The 33 MB raw subset is not stored in this repository.
+
+## Phase IV: the week loaded into Oracle
+The database holds one full VED week (21 to 28 February 2018, `raw/VED_180221_week.csv`), not just the 5 cars above.
+
+| File | Rows | Origin |
+|---|---|---|
+| `staging/ved_static_vehicles.csv` | 384 | Both VED static sheets in one file, values unchanged |
+| `processed/week/tank_readings_SIMULATED.csv` | 642 | Simulated, 3 readings for each of the 214 petrol trips |
+| `processed/week/refuels_SIMULATED.csv` | 30 | Simulated |
+| `processed/week/simulated_events_SIMULATED.csv` | 38 | Simulated thefts, slope drops and overstated refuels, used to test the rule |
+
+To rebuild the week files (random seed 2026):
+
+```
+python scripts/simulate_week.py raw/VED_180221_week.csv "raw/VED_Static_Data_ICE&HEV.xlsx" processed/week
+```

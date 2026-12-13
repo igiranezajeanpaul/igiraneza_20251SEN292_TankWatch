@@ -1,0 +1,76 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev20c class="oracle.dbtools.crest.model.design.storage.oracle.v20c.TableProxyOraclev20c" name="SIMULATED_EVENTS" directorySegmentName="seg_0" id="ECA85886-B7E7-0E52-C2C5-68412A0F533B">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<schemaObject>14135B59-C4D8-1FE1-C6CF-8562AE2FD81F</schemaObject>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<segment>3BA23691-BAFD-EED8-EDF1-9414F0404274</segment>
+<tableSpace>BC955B8A-AD48-616F-BF64-97DC8D5D87F3</tableSpace>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<inMemory>NO</inMemory>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="EVENT_ID" id="19A991EB-84AB-87E1-1B2A-56B3F6C2752A">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<defaultValue>&quot;IGIRANEZA_ADMIN&quot;.&quot;SIMULATED_EVENTS_SEQ&quot;.&quot;NEXTVAL&quot;</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="LITRES" id="9FFECB7C-9C41-43D9-AC95-04A6AE3F6A59">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="EVENT_TYPE" id="D0C4ECF7-531E-D5D4-8424-D1A8A6370CF8">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="TRIP_ID" id="D7046D7E-E6AE-61A8-0A16-6AF0EBC224C7">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<indexProxies>
+<IndexProxy class="oracle.dbtools.crest.model.design.storage.oracle.v10g.IndexProxyOraclev10g" name="IDX_SIMULATED_EVENTS_TRIP_ID" id="0C8DB28A-B040-05AD-8FDF-53A3827746B5">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<schemaObject>14135B59-C4D8-1FE1-C6CF-8562AE2FD81F</schemaObject>
+<segment>EC2DE28C-1606-8FDB-8BD8-BF9EE2365743</segment>
+<tableSpace>EB9B3AA2-4223-F318-7907-AB6B8EF138FF</tableSpace>
+</IndexProxy>
+<IndexProxy class="oracle.dbtools.crest.model.design.storage.oracle.v10g.IndexProxyOraclev10g" name="PK_SIMULATED_EVENTS" id="889B88E6-E8A0-10AA-8ED3-099FA9B6ED08">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<schemaObject>14135B59-C4D8-1FE1-C6CF-8562AE2FD81F</schemaObject>
+<segment>EC2DE28C-1606-8FDB-8BD8-BF9EE2365743</segment>
+<tableSpace>EB9B3AA2-4223-F318-7907-AB6B8EF138FF</tableSpace>
+</IndexProxy>
+</indexProxies>
+<foreignKeys>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="FK_SIMULATED_EVENTS_TRIPS" id="CD59BEEB-C55A-D00F-5DAD-3DD42714C466">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+</ForeignKey>
+</foreignKeys>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="PK_SIMULATED_EVENTS" id="00BB5348-A229-1624-53E5-F2716B614C9D">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<segment>EC2DE28C-1606-8FDB-8BD8-BF9EE2365743</segment>
+<tableSpace>EB9B3AA2-4223-F318-7907-AB6B8EF138FF</tableSpace>
+<existingIndex>889B88E6-E8A0-10AA-8ED3-099FA9B6ED08</existingIndex>
+<indexSegment>EC2DE28C-1606-8FDB-8BD8-BF9EE2365743</indexSegment>
+<indexSort>SORTED</indexSort>
+<usingIndex>BY INDEX NAME</usingIndex>
+</PrimaryKey>
+</primaryKeys>
+</TableProxyOraclev20c>

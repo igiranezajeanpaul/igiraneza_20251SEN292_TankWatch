@@ -1,6 +1,6 @@
 # TankWatch: Vehicle Fuel Theft Detection System
 
-**Student:** Igiraneza Jean Paul · **ID:** 20251SEN292 · **Group:** I
+**Student:** Igiraneza Jean Paul · **ID:** 20251SEN292 · **Group:** mon
 **Course:** INSY 8311, Database Development with PL/SQL · **Instructor:** Eric Maniraguha
 
 > An Oracle PL/SQL database that flags possible fuel theft from parked vehicles,
@@ -29,7 +29,7 @@ But a lower tank reading does not always mean theft. Stopping on an incline can 
 |---|---|
 | **Suspect** | Level at previous trip end, minus parked level, is more than 3 L |
 | **Confirm** | After the vehicle moves, previous end minus settled level is still more than 3 L |
-| **Clear** | Otherwise — the drop was slope or noise |
+| **Clear** | Otherwise, because the drop was slope or noise |
 | **Refuel during the stop** | Compare against the level just before refuelling |
 | **Overstated refuel** | Claimed litres exceed the measured increase by more than 3 L |
 
@@ -37,7 +37,7 @@ The key idea is that nothing is confirmed while the vehicle is still parked.
 
 ## Data source
 
-**Vehicle Energy Dataset (VED)**, Apache License 2.0 — 5 petrol cars, 533,433 raw records, 769 trips.
+**Vehicle Energy Dataset (VED)**, Apache License 2.0. The prototype used 5 petrol cars, 533,433 raw records and 769 trips.
 
 VED has no tank, refuel or theft data, so I simulated those records and labelled them clearly. The data also comes from cars, not trucks. Details and the steps to reproduce are in [`data/README.md`](data/README.md).
 
@@ -99,25 +99,101 @@ TankWatch runs in its own pluggable database on Oracle Database 21c (container O
 
 Scripts and running order: [`database/setup/`](database/setup/). Evidence: [`screenshots/`](screenshots/).
 
+## Phase IV – Tables and Data Loading
+
+The nine tables from the Phase II design now exist in `tankwatch_data`, and their indexes are in `tankwatch_idx`. Keys come from sequences, set as column defaults. I avoided identity columns because they add a NOT NULL constraint with a system name. All 90 constraints have names I chose, so an error message says which rule was broken (for example `CK_REFUELS_LEVEL_AFTER_L`). None is called `SYS_C…`.
+
+### Physical ERD
+
+![TankWatch physical ERD](docs/design/erd_physical.png)
+
+This diagram comes from the real tables. I imported them into Oracle SQL Developer Data Modeler from the data dictionary of my PDB, so it shows what was actually built, not just the plan. The colours follow where the data comes from: green for the VED tables, sand for the simulated tank layer, rose for detection and audit. Each line has a crow's foot on the "many" side. A dashed line with a circle means the link is optional (`alerts.refuel_id`), and the double bar between `trips` and `refuels` means one refuel per trip at most. The Data Modeler design is saved as [`tankwatch_model.dmd`](docs/design/tankwatch_model.dmd), so the diagram can be opened and changed later.
+
+### Loading and cleaning
+
+The raw CSV files go into five staging tables through SQL*Loader (`load_staging.bat`), with every column as text. All five loads had 0 rejected rows. The cleaning runs in PL/SQL, and each step writes the number of rows it changed to `stg_clean_log`:
+
+| Fix | Rows |
+|---|---|
+| Transmission "NO DATA" set to NULL | 286 |
+| Vehicle class "NO DATA" set to NULL | 352 |
+| Drive wheels "NO DATA" set to NULL | 357 |
+| Weight "NO DATA" set to NULL | 16 |
+| Transmission spellings merged to upper case | 10 |
+| MAF "NaN" set to NULL | 55,883 |
+| Short-term and long-term fuel trim "NaN" set to NULL | 56,239 each |
+| Duplicate vehicles or readings removed | 0 |
+
+After cleaning, `INSERT … SELECT` converts the text to numbers and dates and fills the real tables:
+
+| Table | Rows |
+|---|---|
+| engines | 73 |
+| vehicles | 384 |
+| trips | 443 |
+| drive_readings | 285,924 |
+| tank_readings (simulated) | 642 |
+| refuels (simulated) | 30 |
+| simulated_events | 38 |
+| alerts | 35 |
+| audit_log | 70 |
+
+VED has no fuel tank data, so `simulate_week.py` creates tank readings, refuels and planted events for the 214 petrol trips in this week. Those rows are marked `SIMULATED` in `data_source`. The alerts come from the detection rule written in SQL. It found 14 confirmed fuel drops, cleared 12 drops as slope or noise, and flagged 9 overstated refuel claims.
+
+### Referential actions
+
+| Child → parent | On delete | Why |
+|---|---|---|
+| drive_readings, tank_readings, simulated_events → trips | CASCADE | These rows mean nothing without their trip |
+| alerts.refuel_id → refuels | SET NULL | The alert stays on record if a refuel row is removed |
+| vehicles → engines, trips → vehicles, refuels → trips, alerts → trips, audit_log → alerts | NO ACTION | History must not disappear by accident |
+
+### Testing
+
+- **Constraints** (`08`): nine bad inserts or updates, each refused with an Oracle error that points to the broken rule. They cover a duplicate key, a missing parent, a NULL level, a duplicate engine spec, an unknown reading point, a refuel that lowers the tank, a speed of 400 km/h, an unknown alert status and a close date before the raise date. A DEFAULT test shows a new vehicle gets a 50 L tank.
+- **Cascades** (`09`): deleting a trip removed its 187 readings and 3 tank readings. Deleting a refuel left its alert in place with `refuel_id` empty. Deleting a vehicle that has trips was refused with ORA-02292. Every test ends with a ROLLBACK.
+- **Validation** (`10`): staging and table counts match, every orphan check returns 0, and all 90 table constraints are enabled and validated. The only NOT VALIDATED constraints are the two on views (read-only and check option), which Oracle always stores that way.
+- **Index**: the query for readings over 115 km/h went from a full table scan (cost 277) to an index range scan (cost 8). A plain index on `speed_kmh` alone was not enough, because the 1,700 or so matches are spread across the whole table. The index that worked covers (speed_kmh, trip_id, offset_ms), so Oracle answers from the index alone.
+- **Queries** (`queries/test_queries.sql`): joins, GROUP BY, subqueries and the four views. Updating the read-only view fails with ORA-42399, and inserting the wrong alert type through the check-option view fails with ORA-01402.
+
+### What the tests showed about the rule
+
+All 14 planted thefts and all 9 overstated refuels were caught. Of the 15 planted slope drops, 13 were not confirmed and 2 were confirmed by mistake. Both of those trips also had a refuel. When a vehicle refuels during the stop, the rule compares against the level just before refuelling. That level was read while the car was still on the slope, so the drop looks real. A fix for Phase V or VI is to wait for the settled level before trusting a refuel reading.
+
+### Running order
+
+1. `database/ddl/01_create_tables.sql`, then `02_constraints.sql`
+2. `database/dml/05_staging_load.sql`, then `load_staging.bat`, then `06_clean.sql` and `07_load_tables.sql`
+3. `database/ddl/03_indexes.sql` (after the load, so the plans use real statistics), then `04_views.sql`
+4. `database/tests/08` to `10`, and `queries/test_queries.sql`
+
+All scripts run as `igiraneza_admin` on `mon_20251sen292_igiraneza_t_db`. Column details are in the [data dictionary](docs/design/data_dictionary.md). The screenshots are in [`screenshots/`](screenshots/), named after the script they come from.
+
 ## Repository
 
 ```
 ├── data/
 │   ├── raw/              Original VED files, exactly as downloaded
 │   ├── processed/        Prepared trip data and simulated tank, refuel and theft records
+│   │   └── week/         Simulated tank readings, refuels and events for the loaded week
+│   ├── staging/          Both VED vehicle sheets in one CSV, ready for SQL*Loader
 │   ├── scripts/          Python scripts to prepare the data and test the rule
 │   ├── dataset_card.md   Source, licence, size and quality counts of the raw data
 │   ├── README.md         What the data is, and how to reproduce it
 │   └── VED_LICENSE.txt   Apache 2.0 licence of the source dataset
 ├── database/
-│   └── setup/            Phase III SQL scripts, 01 to 05
+│   ├── setup/            Phase III: PDB, user, tablespaces, archive log
+│   ├── ddl/              Phase IV: tables, constraints, indexes, views
+│   ├── dml/              Phase IV: staging tables, SQL*Loader files, cleaning, load
+│   └── tests/            Phase IV: constraint, cascade and validation tests
+├── queries/              Phase IV test queries
 ├── docs/
 │   ├── business_process/ Phase I business process diagram and explanation (PDF)
-│   ├── design/           Phase II normalization, ERD and data dictionary
+│   ├── design/           Normalization, logical and physical ERD, Data Modeler design, data dictionary
 │   ├── proposal/         Project proposal (PDF)
 │   ├── presentation/     Phase 0 presentation (PDF)
 │   └── research/         Research log
-└── screenshots/          Phase III evidence: EM Express and query output
+└── screenshots/          Evidence from Phase III and Phase IV, plus SQL*Loader logs
 ```
 
 ## References

@@ -1,0 +1,7 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<SchemaObject class="oracle.dbtools.crest.model.design.relational.SchemaObject" name="IGIRANEZA_ADMIN" directorySegmentName="seg_0" id="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>FEB36F5C-119F-767D-2ABA-D2F9CF2107E4</importedID>
+</SchemaObject>

@@ -1,0 +1,7 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<BusinessInfoDesign class="oracle.dbtools.crest.model.businessinfo.BusinessInfoDesign" name="Business Information" id="B9DB7079-5CDB-83C3-B383-8F55AE10100F">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:39:23 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+</BusinessInfoDesign>

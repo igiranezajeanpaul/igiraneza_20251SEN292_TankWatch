@@ -1,0 +1,87 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev20c class="oracle.dbtools.crest.model.design.storage.oracle.v20c.TableProxyOraclev20c" name="ENGINES" directorySegmentName="seg_0" id="59D05553-0946-DA4D-152A-DCA3219DD5C1">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<schemaObject>14135B59-C4D8-1FE1-C6CF-8562AE2FD81F</schemaObject>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<segment>3BA23691-BAFD-EED8-EDF1-9414F0404274</segment>
+<tableSpace>BC955B8A-AD48-616F-BF64-97DC8D5D87F3</tableSpace>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<inMemory>NO</inMemory>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="CYLINDERS" id="3F767A80-D8FD-65E2-B107-A11445B3599A">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="ENGINE_ID" id="80B89300-89A5-2CDA-470A-36C73757FC15">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<defaultValue>&quot;IGIRANEZA_ADMIN&quot;.&quot;ENGINES_SEQ&quot;.&quot;NEXTVAL&quot;</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="DISPLACEMENT_L" id="873A72D8-DD51-34C8-DC46-9FAD78AE2EAC">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="FUEL_SYSTEM" id="A39C5366-47F8-BE5F-AFDA-FE339670D8C7">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="ENGINE_SPEC" id="D19E91E5-F720-93A6-3444-261391849994">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<indexProxies>
+<IndexProxy class="oracle.dbtools.crest.model.design.storage.oracle.v10g.IndexProxyOraclev10g" name="PK_ENGINES" id="1C42DB4A-179F-34BC-E2CA-FE485E1BAE78">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<schemaObject>14135B59-C4D8-1FE1-C6CF-8562AE2FD81F</schemaObject>
+<segment>EC2DE28C-1606-8FDB-8BD8-BF9EE2365743</segment>
+<tableSpace>EB9B3AA2-4223-F318-7907-AB6B8EF138FF</tableSpace>
+</IndexProxy>
+<IndexProxy class="oracle.dbtools.crest.model.design.storage.oracle.v10g.IndexProxyOraclev10g" name="UQ_ENGINES_ENGINE_SPEC" id="A06964A3-B4F4-4169-C6FE-B199D1BAE007">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<schemaObject>14135B59-C4D8-1FE1-C6CF-8562AE2FD81F</schemaObject>
+<segment>EC2DE28C-1606-8FDB-8BD8-BF9EE2365743</segment>
+<tableSpace>EB9B3AA2-4223-F318-7907-AB6B8EF138FF</tableSpace>
+</IndexProxy>
+</indexProxies>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="PK_ENGINES" id="59C3910F-B437-4D13-458F-953DAC0A7572">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<segment>EC2DE28C-1606-8FDB-8BD8-BF9EE2365743</segment>
+<tableSpace>EB9B3AA2-4223-F318-7907-AB6B8EF138FF</tableSpace>
+<existingIndex>1C42DB4A-179F-34BC-E2CA-FE485E1BAE78</existingIndex>
+<indexSegment>EC2DE28C-1606-8FDB-8BD8-BF9EE2365743</indexSegment>
+<indexSort>SORTED</indexSort>
+<usingIndex>BY INDEX NAME</usingIndex>
+</PrimaryKey>
+</primaryKeys>
+<uniqueKeys>
+<UniqueKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.UniqueOraclev10g" name="UQ_ENGINES_ENGINE_SPEC" id="F2C6A613-8FA9-7DB7-2F5A-CC7A8D17B5E3">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<segment>EC2DE28C-1606-8FDB-8BD8-BF9EE2365743</segment>
+<tableSpace>EB9B3AA2-4223-F318-7907-AB6B8EF138FF</tableSpace>
+<existingIndex>A06964A3-B4F4-4169-C6FE-B199D1BAE007</existingIndex>
+<indexSegment>EC2DE28C-1606-8FDB-8BD8-BF9EE2365743</indexSegment>
+<indexSort>SORTED</indexSort>
+<usingIndex>BY INDEX NAME</usingIndex>
+</UniqueKey>
+</uniqueKeys>
+</TableProxyOraclev20c>

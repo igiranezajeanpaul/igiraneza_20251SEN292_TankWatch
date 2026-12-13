@@ -1,8 +1,8 @@
-"""Evaluate the planned TankWatch detection rule against the simulated ground truth.
+# Name: Igiraneza Jean Paul
+# Student ID: 20251SEN292
+# Group: mon
+# Project: TankWatch (vehicle fuel theft detection)
 
-Usage:  python check_rule.py FOLDER_WITH_THE_CSV_FILES
-The rule itself never reads the ground truth; it is only used to score the result.
-"""
 import sys
 from pathlib import Path
 
@@ -22,7 +22,6 @@ for r in readings.dropna(subset=["prev_end"]).itertuples():
     key = (r.vehicle_id, r.trip_id)
     if r.prev_end - r.parked_level_l > LIMIT_L:
         suspected.add(key)
-    # after moving: if a refuel happened during the stop, compare with the level before it
     if r.prev_end - before.get(key, r.settled_level_l) > LIMIT_L:
         confirmed.add(key)
 

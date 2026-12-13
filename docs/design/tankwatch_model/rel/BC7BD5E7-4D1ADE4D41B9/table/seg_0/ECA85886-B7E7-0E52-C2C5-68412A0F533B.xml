@@ -1,0 +1,151 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="ECA85886-B7E7-0E52-C2C5-68412A0F533B" schemaObject="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F" name="SIMULATED_EVENTS">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>SIMULATED_EVENTS</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>14650B91-64B2-8A2B-5A8A-1E6CBBAB7814</importedID>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="EVENT_ID" id="19A991EB-84AB-87E1-1B2A-56B3F6C2752A">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>SIMULATED_EVENTS</sourceObjSchema>
+<sourceObjName>EVENT_ID</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>2F43E65A-A37F-B3E3-4413-6D588C511DB9</importedID>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<defaultValue>&quot;IGIRANEZA_ADMIN&quot;.&quot;SIMULATED_EVENTS_SEQ&quot;.&quot;NEXTVAL&quot;</defaultValue>
+<ownDataTypeParameters>,10,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_SIMULATED_EVENTS_EVENT_ID</notNullConstraintName>
+</Column>
+<Column name="TRIP_ID" id="D7046D7E-E6AE-61A8-0A16-6AF0EBC224C7">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>SIMULATED_EVENTS</sourceObjSchema>
+<sourceObjName>TRIP_ID</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>250777BC-1F52-9007-F353-30E8321053A8</importedID>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<ownDataTypeParameters>,10,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_SIMULATED_EVENTS_TRIP_ID</notNullConstraintName>
+<associations>
+<colAssociation fkAssociation="9E4021FA-2F85-8E21-8B28-0F3E1BEF05ED" referredColumn="DFCDC4FA-1A90-4B38-333B-C1F7E9A7DD8C"/>
+</associations>
+</Column>
+<Column name="EVENT_TYPE" id="D0C4ECF7-531E-D5D4-8424-D1A8A6370CF8">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>SIMULATED_EVENTS</sourceObjSchema>
+<sourceObjName>EVENT_TYPE</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>78E73908-E9CF-B34E-C2A7-A75018C3FC19</importedID>
+<constraintName>CK_SIMULATED_EVENTS_EVENT_TYPE</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20 BYTE</dataTypeSize>
+<listOfValues>
+<valueDef value="&apos;OVERSTATED_REFUEL&apos;" description=""/>
+<valueDef value="&apos;SLOPE_FALSE_DROP&apos;" description=""/>
+<valueDef value="&apos;THEFT_WHILE_PARKED&apos;" description=""/>
+</listOfValues>
+<ownDataTypeParameters>20 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_SIMULATED_EVENTS_EVENT_TYPE</notNullConstraintName>
+</Column>
+<Column name="LITRES" id="9FFECB7C-9C41-43D9-AC95-04A6AE3F6A59">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>SIMULATED_EVENTS</sourceObjSchema>
+<sourceObjName>LITRES</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>EDB47A97-6E65-9881-3153-C60893684465</importedID>
+<constraintName>CK_SIMULATED_EVENTS_LITRES</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>6</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="litres &gt; 0"/>
+<implementationDef dbType="Oracle Database 21c" definition="litres &gt; 0"/>
+</checkConstraint>
+<ownDataTypeParameters>,6,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_SIMULATED_EVENTS_LITRES</notNullConstraintName>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="00BB5348-A229-1624-53E5-F2716B614C9D" name="PK_SIMULATED_EVENTS">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>PK_SIMULATED_EVENTS</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>4907F2EC-8CEF-4326-E105-D216C5C420C3</importedID>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="19A991EB-84AB-87E1-1B2A-56B3F6C2752A"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="0C8DB28A-B040-05AD-8FDF-53A3827746B5" schemaObject="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F" name="IDX_SIMULATED_EVENTS_TRIP_ID">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>IDX_SIMULATED_EVENTS_TRIP_ID</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>98351DCA-03A2-5A8E-7B84-FEB6A484FD5E</importedID>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="D7046D7E-E6AE-61A8-0A16-6AF0EBC224C7"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="889B88E6-E8A0-10AA-8ED3-099FA9B6ED08" schemaObject="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F" name="PK_SIMULATED_EVENTS">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>PK_SIMULATED_EVENTS</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>6325BD52-BE5D-CF9E-6D92-7D1720EEF5E9</importedID>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="19A991EB-84AB-87E1-1B2A-56B3F6C2752A"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="CD59BEEB-C55A-D00F-5DAD-3DD42714C466" name="FK_SIMULATED_EVENTS_TRIPS">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="D7046D7E-E6AE-61A8-0A16-6AF0EBC224C7"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

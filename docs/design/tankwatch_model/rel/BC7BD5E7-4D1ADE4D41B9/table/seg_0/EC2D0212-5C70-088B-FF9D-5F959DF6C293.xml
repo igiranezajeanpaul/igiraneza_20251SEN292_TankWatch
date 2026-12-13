@@ -1,0 +1,201 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="EC2D0212-5C70-088B-FF9D-5F959DF6C293" schemaObject="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F" name="AUDIT_LOG">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>AUDIT_LOG</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>6AD18B74-A9E5-C2F8-D189-74D7D5D36F68</importedID>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="AUDIT_ID" id="68CA6C19-5405-7BD3-9FFF-7C671F722F64">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>AUDIT_LOG</sourceObjSchema>
+<sourceObjName>AUDIT_ID</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>382B8A6C-43C9-9810-D7E3-89C8925546E4</importedID>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<defaultValue>&quot;IGIRANEZA_ADMIN&quot;.&quot;AUDIT_LOG_SEQ&quot;.&quot;NEXTVAL&quot;</defaultValue>
+<ownDataTypeParameters>,10,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_AUDIT_LOG_AUDIT_ID</notNullConstraintName>
+</Column>
+<Column name="ALERT_ID" id="B3DDAA42-2DD9-94AF-6ECE-4BE327C49545">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>AUDIT_LOG</sourceObjSchema>
+<sourceObjName>ALERT_ID</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>97E1A583-417B-4706-7C45-3C0B158F5FA0</importedID>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<ownDataTypeParameters>,10,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_AUDIT_LOG_ALERT_ID</notNullConstraintName>
+<associations>
+<colAssociation fkAssociation="9613319F-03C8-661D-F921-B573FC7FC08E" referredColumn="65EBCEFF-5297-2DD4-5E73-7A148F989111"/>
+</associations>
+</Column>
+<Column name="OLD_STATUS" id="82C06F70-3A0F-708D-D98F-0F42943FEDFE">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>AUDIT_LOG</sourceObjSchema>
+<sourceObjName>OLD_STATUS</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>9F9C3032-4E88-5DED-4737-1D61AF51D91E</importedID>
+<constraintName>CK_AUDIT_LOG_OLD_STATUS</constraintName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>10 BYTE</dataTypeSize>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="old_status IS NULL"/>
+<implementationDef dbType="Oracle Database 21c" definition="old_status IS NULL"/>
+</checkConstraint>
+<listOfValues>
+<valueDef value="&apos;CLEARED&apos;" description=""/>
+<valueDef value="&apos;CONFIRMED&apos;" description=""/>
+<valueDef value="&apos;SUSPECTED&apos;" description=""/>
+</listOfValues>
+<ownDataTypeParameters>10 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="NEW_STATUS" id="08AABFA9-2E3A-F567-574E-A6A3E0DEA076">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>AUDIT_LOG</sourceObjSchema>
+<sourceObjName>NEW_STATUS</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>0712273B-6424-7E27-6AF5-882D9AEF7CB0</importedID>
+<constraintName>CK_AUDIT_LOG_NEW_STATUS</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>10 BYTE</dataTypeSize>
+<listOfValues>
+<valueDef value="&apos;CLEARED&apos;" description=""/>
+<valueDef value="&apos;CONFIRMED&apos;" description=""/>
+<valueDef value="&apos;SUSPECTED&apos;" description=""/>
+</listOfValues>
+<ownDataTypeParameters>10 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_AUDIT_LOG_NEW_STATUS</notNullConstraintName>
+</Column>
+<Column name="CHANGED_BY" id="5DD6231D-0A4D-E653-3446-F1B0C1013C17">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>AUDIT_LOG</sourceObjSchema>
+<sourceObjName>CHANGED_BY</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>871789EF-FDC0-D10B-731B-3414DDE14580</importedID>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>128 BYTE</dataTypeSize>
+<defaultValue>USER</defaultValue>
+<ownDataTypeParameters>128 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_AUDIT_LOG_CHANGED_BY</notNullConstraintName>
+</Column>
+<Column name="CHANGED_AT" id="28973AC7-BA92-428E-90AD-5790B0E5869E">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>AUDIT_LOG</sourceObjSchema>
+<sourceObjName>CHANGED_AT</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>F8AD59C4-7C92-C9BB-3FBF-2AF8DADF2DC0</importedID>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<dataTypeSize>7</dataTypeSize>
+<defaultValue>SYSDATE</defaultValue>
+<ownDataTypeParameters>7,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_AUDIT_LOG_CHANGED_AT</notNullConstraintName>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="D029A160-9150-0678-5F62-5924B926872E" name="PK_AUDIT_LOG">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>PK_AUDIT_LOG</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>BCE78638-38E3-DCE2-8299-10591F6E8EEF</importedID>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="68CA6C19-5405-7BD3-9FFF-7C671F722F64"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="A4AB2248-507C-4BCD-D970-C4A12B3A19BC" schemaObject="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F" name="IDX_AUDIT_LOG_ALERT_ID">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>IDX_AUDIT_LOG_ALERT_ID</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>647176C6-448D-0B13-1998-15C898A9BEB7</importedID>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="B3DDAA42-2DD9-94AF-6ECE-4BE327C49545"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="2C78DC81-AB04-3871-7A5C-8F508FAC2A95" schemaObject="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F" name="PK_AUDIT_LOG">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>PK_AUDIT_LOG</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>6748C5C8-1555-F58D-DFDF-35B18A9E59BA</importedID>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="68CA6C19-5405-7BD3-9FFF-7C671F722F64"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="C729D221-95B1-4645-31EE-14C8CD430BED" name="FK_AUDIT_LOG_ALERTS">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="B3DDAA42-2DD9-94AF-6ECE-4BE327C49545"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="CK_AUDIT_LOG_STATUS_CHANGE" directorySegmentName="seg_0" id="7A7123B7-E581-C157-5E7F-47207513CE5C">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>CK_AUDIT_LOG_STATUS_CHANGE</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>064F161E-DAB8-D09B-2918-91540F0244E2</importedID>
+<rule><![CDATA[old_status IS NULL OR old_status <> new_status]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
+</Table>

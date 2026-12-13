@@ -1,0 +1,7 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<ProcessModel class="oracle.dbtools.crest.model.design.process.ProcessModel" name="Process Model" id="CDF7D29A-9B54-A2BF-710D-372F3AA4BF15">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:39:23 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+</ProcessModel>

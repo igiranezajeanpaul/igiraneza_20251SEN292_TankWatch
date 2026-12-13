@@ -1,0 +1,13 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="tankwatch_model" id="268F2C62-37E9-6DFA-3F85-E79126FEBFFA" version="3.5">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:39:23 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>268F2C62-37E9-6DFA-3F85-E79126FEBFFA</designId>
+<usedDesignStorageDescriptors>
+<designDescr class="oracle.dbtools.crest.model.design.Design$DesignStorageDesc" id="31E0FC85-7047-08DB-2A2A-153F3E3CF95E">
+<designStoragePath>C:\</designStoragePath>
+</designDescr>
+</usedDesignStorageDescriptors>
+</OSDM_Design>

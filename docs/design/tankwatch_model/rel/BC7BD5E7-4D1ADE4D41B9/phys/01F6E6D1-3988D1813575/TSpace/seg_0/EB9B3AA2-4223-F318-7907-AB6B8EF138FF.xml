@@ -1,0 +1,10 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableSpaceOraclev10g class="oracle.dbtools.crest.model.design.storage.oracle.v10g.TableSpaceOraclev10g" name="TANKWATCH_IDX" directorySegmentName="seg_0" id="EB9B3AA2-4223-F318-7907-AB6B8EF138FF">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjName>TANKWATCH_IDX</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:45 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<emUniformSize>0</emUniformSize>
+<extentManagement>LOCAL</extentManagement>
+</TableSpaceOraclev10g>

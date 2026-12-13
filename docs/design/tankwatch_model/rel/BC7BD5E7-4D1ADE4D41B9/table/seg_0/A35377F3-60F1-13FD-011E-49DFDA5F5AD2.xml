@@ -1,0 +1,306 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="A35377F3-60F1-13FD-011E-49DFDA5F5AD2" schemaObject="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F" name="ALERTS">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>ALERTS</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>05654CBF-0EAB-44C2-2D18-BBF2AD3D6A44</importedID>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="ALERT_ID" id="65EBCEFF-5297-2DD4-5E73-7A148F989111">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>ALERTS</sourceObjSchema>
+<sourceObjName>ALERT_ID</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>FD7DA32F-6A19-216E-25A0-740D2557D757</importedID>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<defaultValue>&quot;IGIRANEZA_ADMIN&quot;.&quot;ALERTS_SEQ&quot;.&quot;NEXTVAL&quot;</defaultValue>
+<ownDataTypeParameters>,10,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_ALERTS_ALERT_ID</notNullConstraintName>
+</Column>
+<Column name="TRIP_ID" id="39003C67-4479-850C-EF48-9DA58BA167A8">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>ALERTS</sourceObjSchema>
+<sourceObjName>TRIP_ID</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>E3923A0D-3AE6-4FC5-D947-AB4D201164C6</importedID>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<ownDataTypeParameters>,10,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_ALERTS_TRIP_ID</notNullConstraintName>
+<associations>
+<colAssociation fkAssociation="02E9769A-7D92-FE89-05D4-2116B20A9C0B" referredColumn="DFCDC4FA-1A90-4B38-333B-C1F7E9A7DD8C"/>
+</associations>
+</Column>
+<Column name="REFUEL_ID" id="5BA52DD7-D017-9429-B9F0-91A44FF9C17D">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>ALERTS</sourceObjSchema>
+<sourceObjName>REFUEL_ID</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>A525D79C-06E9-0C12-5F66-394B635B06E9</importedID>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<ownDataTypeParameters>,10,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="F60D36F6-A505-2643-5396-46EF5A1EFDA1" referredColumn="8559C9E3-5EB0-5406-1694-E5A4C1B20191"/>
+</associations>
+</Column>
+<Column name="ALERT_TYPE" id="260FB7D7-D54A-08F8-29B4-0D467575034E">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>ALERTS</sourceObjSchema>
+<sourceObjName>ALERT_TYPE</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>30D329E7-7234-2868-3AD5-12CC893469EC</importedID>
+<constraintName>CK_ALERTS_ALERT_TYPE</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20 BYTE</dataTypeSize>
+<listOfValues>
+<valueDef value="&apos;FUEL_DROP&apos;" description=""/>
+<valueDef value="&apos;OVERSTATED_REFUEL&apos;" description=""/>
+</listOfValues>
+<ownDataTypeParameters>20 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_ALERTS_ALERT_TYPE</notNullConstraintName>
+</Column>
+<Column name="STATUS" id="2DE6C20F-974F-7DB4-E8DC-C6362BDE0ED2">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>ALERTS</sourceObjSchema>
+<sourceObjName>STATUS</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>00AB0DB7-2F5B-3EE9-D9CA-4B2D2B3F754D</importedID>
+<constraintName>CK_ALERTS_STATUS</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>10 BYTE</dataTypeSize>
+<listOfValues>
+<valueDef value="&apos;CLEARED&apos;" description=""/>
+<valueDef value="&apos;CONFIRMED&apos;" description=""/>
+<valueDef value="&apos;SUSPECTED&apos;" description=""/>
+</listOfValues>
+<defaultValue>&apos;SUSPECTED&apos;</defaultValue>
+<ownDataTypeParameters>10 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_ALERTS_STATUS</notNullConstraintName>
+</Column>
+<Column name="MISSING_LITRES" id="DE5E139C-E5DA-56D0-CFD9-0B6316031927">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>ALERTS</sourceObjSchema>
+<sourceObjName>MISSING_LITRES</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>D054F285-C650-1D7B-F537-8052B0527F54</importedID>
+<constraintName>CK_ALERTS_MISSING_LITRES</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>6</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="missing_litres &gt; 0"/>
+<implementationDef dbType="Oracle Database 21c" definition="missing_litres &gt; 0"/>
+</checkConstraint>
+<ownDataTypeParameters>,6,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_ALERTS_MISSING_LITRES</notNullConstraintName>
+</Column>
+<Column name="RAISED_AT" id="E05B7B85-B8A0-68EB-EEBA-C553A97F3923">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>ALERTS</sourceObjSchema>
+<sourceObjName>RAISED_AT</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>B81A784E-1B86-5D21-04B3-0C419754FC02</importedID>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<dataTypeSize>7</dataTypeSize>
+<defaultValue>SYSDATE</defaultValue>
+<ownDataTypeParameters>7,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<notNullConstraintName>NN_ALERTS_RAISED_AT</notNullConstraintName>
+</Column>
+<Column name="CLOSED_AT" id="571F089A-47C0-3EA0-B967-58875127E0B7">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>ALERTS</sourceObjSchema>
+<sourceObjName>CLOSED_AT</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>100DCF0B-C846-AAD2-B119-D4E97E2CFEA5</importedID>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<dataTypeSize>7</dataTypeSize>
+<ownDataTypeParameters>7,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="RESOLUTION_NOTE" id="7EF026C1-DA33-2F38-556B-11065331D9B4">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>ALERTS</sourceObjSchema>
+<sourceObjName>RESOLUTION_NOTE</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>F2D32CFD-C894-6313-9CC8-AC236483C0C5</importedID>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>400 BYTE</dataTypeSize>
+<ownDataTypeParameters>400 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="D4CD0950-3138-C707-82DA-7768E5A24A9C" name="PK_ALERTS">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>PK_ALERTS</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>67D7ADEA-E5AE-B2E4-EE71-6507A8DBFC8E</importedID>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="65EBCEFF-5297-2DD4-5E73-7A148F989111"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="B28AA96B-B757-7BF4-781E-96CA5F223792" name="UQ_ALERTS_REFUEL_ID">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>UQ_ALERTS_REFUEL_ID</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>CFC1D583-D802-9A6B-698E-01F387F46B94</importedID>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="5BA52DD7-D017-9429-B9F0-91A44FF9C17D"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="549AC3AC-D74A-1AB5-5B47-A4FE73483369" schemaObject="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F" name="IDX_ALERTS_STATUS_RAISED_AT">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>IDX_ALERTS_STATUS_RAISED_AT</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>C5023F82-9A80-47CD-2617-D0A794161DE9</importedID>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="2DE6C20F-974F-7DB4-E8DC-C6362BDE0ED2"/>
+<colUsage columnID="E05B7B85-B8A0-68EB-EEBA-C553A97F3923"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="C8896C3E-E28D-2458-214C-55BB4665BFE3" schemaObject="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F" name="IDX_ALERTS_TRIP_ID">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>IDX_ALERTS_TRIP_ID</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>C86EE7D2-E6EB-0CDC-9AFA-67D92117BDF0</importedID>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="39003C67-4479-850C-EF48-9DA58BA167A8"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="A976813C-C228-FEEA-0F95-FA49DA4EBA27" schemaObject="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F" name="PK_ALERTS">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>PK_ALERTS</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>605AB722-E419-AFD8-0CAB-96833F0E6EB3</importedID>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="65EBCEFF-5297-2DD4-5E73-7A148F989111"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="F371F275-5C96-B899-63E0-702E9415B7FB" schemaObject="14135B59-C4D8-1FE1-C6CF-8562AE2FD81F" name="UQ_ALERTS_REFUEL_ID">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>UQ_ALERTS_REFUEL_ID</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>891C064B-83BA-21D4-B315-8342D0E1DA7F</importedID>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="5BA52DD7-D017-9429-B9F0-91A44FF9C17D"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="79286CA7-9740-1256-808E-42C6F525FC1E" name="FK_ALERTS_REFUELS">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="5BA52DD7-D017-9429-B9F0-91A44FF9C17D"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="0A0F3866-3438-A565-060F-A26E8E7895DA" name="FK_ALERTS_TRIPS">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="39003C67-4479-850C-EF48-9DA58BA167A8"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="CK_ALERTS_CLOSED_AT" directorySegmentName="seg_0" id="62B22E0E-EDC3-46C7-8AB2-7354080D3BB1">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>CK_ALERTS_CLOSED_AT</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>58FFB0AA-9AF5-D67D-32B2-7572C0C2B4B7</importedID>
+<rule><![CDATA[closed_at IS NULL OR closed_at >= raised_at]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
+</Table>

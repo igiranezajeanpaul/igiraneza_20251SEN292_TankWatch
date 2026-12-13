@@ -1,0 +1,7 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<LogicalDesign class="oracle.dbtools.crest.model.design.logical.LogicalDesign" name="Logical" id="805B9495-80A8-57B2-739E-1A0C36C16A33" mainViewID="1054EAB9-A534-5E1D-A91F-22D8D924B1C2">
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:39:23 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+</LogicalDesign>

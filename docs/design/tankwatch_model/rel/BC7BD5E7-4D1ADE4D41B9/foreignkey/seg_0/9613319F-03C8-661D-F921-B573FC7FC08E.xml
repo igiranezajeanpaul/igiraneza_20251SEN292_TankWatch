@@ -1,0 +1,20 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="9613319F-03C8-661D-F921-B573FC7FC08E" containerWithKeyObject="EC2D0212-5C70-088B-FF9D-5F959DF6C293" localFKIndex="C729D221-95B1-4645-31EE-14C8CD430BED" name="FK_AUDIT_LOG_ALERTS">
+<sourceConnName>TankWatch Admin</sourceConnName>
+<sourceObjSchema>IGIRANEZA_ADMIN</sourceObjSchema>
+<sourceObjName>FK_AUDIT_LOG_ALERTS</sourceObjName>
+<createdBy>igira_o4s37m8</createdBy>
+<createdTime>2026-12-12 23:43:57 UTC</createdTime>
+<ownerDesignName>tankwatch_model</ownerDesignName>
+<importedID>6E356710-6746-56E0-7328-77FECBD75DF5</importedID>
+<referredTableLongName>IGIRANEZA_ADMIN.ALERTS</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>A35377F3-60F1-13FD-011E-49DFDA5F5AD2</referredTableID>
+<keyObject>D4CD0950-3138-C707-82DA-7768E5A24A9C</keyObject>
+<referredKeyID>D4CD0950-3138-C707-82DA-7768E5A24A9C</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>ALERT_ID</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

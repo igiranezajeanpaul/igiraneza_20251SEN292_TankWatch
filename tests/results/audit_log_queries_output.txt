@@ -1,0 +1,64 @@
+
+PDB_NAME                         RUN_BY            
+-------------------------------- ------------------
+MON_20251SEN292_IGIRANEZA_T_DB   IGIRANEZA_ADMIN   
+
+
+  AUDIT_ID DB_USER          OS_USER          CLIENT_HOST      ACTION_TIME          RULE_DATE        TABLE_NAME       OPERATION RESULT   ROWS REASON                                                  
+---------- ---------------- ---------------- ---------------- -------------------- ---------------- ---------------- --------- ------- ----- --------------------------------------------------------
+       196 IGIRANEZA_ADMIN  igira_o4s37m8    scrupulous       13-DEC-2026 09:10:36 Sun 13-DEC-2026  AUDIT_LOG        INSERT    ALLOWED       Schema owner: the rule applies to employee accounts
+       195 IGIRANEZA_ADMIN  igira_o4s37m8    scrupulous       13-DEC-2026 09:10:36 Sun 13-DEC-2026  AUDIT_LOG        INSERT    ALLOWED       Schema owner: the rule applies to employee accounts
+       194 IGIRANEZA_ADMIN  igira_o4s37m8    scrupulous       13-DEC-2026 09:10:36 Sun 13-DEC-2026  ALERTS           INSERT    ALLOWED       Schema owner: the rule applies to employee accounts
+       193 IGIRANEZA_ADMIN  igira_o4s37m8    scrupulous       13-DEC-2026 09:10:36 Sun 13-DEC-2026  AUDIT_LOG        INSERT    ALLOWED       Schema owner: the rule applies to employee accounts
+       192 IGIRANEZA_ADMIN  igira_o4s37m8    scrupulous       13-DEC-2026 09:10:36 Sun 13-DEC-2026  AUDIT_LOG        INSERT    ALLOWED       Schema owner: the rule applies to employee accounts
+       191 IGIRANEZA_ADMIN  igira_o4s37m8    scrupulous       13-DEC-2026 09:10:36 Sun 13-DEC-2026  ALERTS           INSERT    ALLOWED       Schema owner: the rule applies to employee accounts
+       190 IGIRANEZA_ADMIN  igira_o4s37m8    scrupulous       13-DEC-2026 09:10:36 Sun 13-DEC-2026  ALERTS           DELETE    ALLOWED       Schema owner: the rule applies to employee accounts
+       189 IGIRANEZA_ADMIN  igira_o4s37m8    scrupulous       13-DEC-2026 09:10:35 Sun 13-DEC-2026  AUDIT_LOG        DELETE    ALLOWED       Schema owner: the rule applies to employee accounts
+       188 IGIRANEZA_ADMIN  igira_o4s37m8    scrupulous       13-DEC-2026 09:10:35 Sun 13-DEC-2026  AUDIT_LOG        INSERT    ALLOWED       Schema owner: the rule applies to employee accounts
+       187 IGIRANEZA_ADMIN  igira_o4s37m8    scrupulous       13-DEC-2026 09:10:35 Sun 13-DEC-2026  AUDIT_LOG        INSERT    ALLOWED       Schema owner: the rule applies to employee accounts
+       186 IGIRANEZA_ADMIN  igira_o4s37m8    scrupulous       13-DEC-2026 09:10:35 Sun 13-DEC-2026  ALERTS           INSERT    ALLOWED       Schema owner: the rule applies to employee accounts
+       185 IGIRANEZA_ADMIN  igira_o4s37m8    scrupulous       13-DEC-2026 09:10:35 Sun 13-DEC-2026  AUDIT_LOG        INSERT    ALLOWED       Schema owner: the rule applies to employee accounts
+       184 IGIRANEZA_ADMIN  igira_o4s37m8    scrupulous       13-DEC-2026 09:10:35 Sun 13-DEC-2026  AUDIT_LOG        INSERT    ALLOWED       Schema owner: the rule applies to employee accounts
+       183 IGIRANEZA_ADMIN  igira_o4s37m8    scrupulous       13-DEC-2026 09:10:35 Sun 13-DEC-2026  ALERTS           INSERT    ALLOWED       Schema owner: the rule applies to employee accounts
+       182 IGIRANEZA_ADMIN  igira_o4s37m8    scrupulous       13-DEC-2026 09:10:35 Sun 13-DEC-2026  AUDIT_LOG        INSERT    ALLOWED       Schema owner: the rule applies to employee accounts
+       181 IGIRANEZA_ADMIN  igira_o4s37m8    scrupulous       13-DEC-2026 09:10:35 Sun 13-DEC-2026  AUDIT_LOG        INSERT    ALLOWED       Schema owner: the rule applies to employee accounts
+       180 IGIRANEZA_ADMIN  igira_o4s37m8    scrupulous       13-DEC-2026 09:10:35 Sun 13-DEC-2026  ALERTS           INSERT    ALLOWED       Schema owner: the rule applies to employee accounts
+       179 IGIRANEZA_ADMIN  igira_o4s37m8    scrupulous       13-DEC-2026 09:10:35 Sun 13-DEC-2026  AUDIT_LOG        INSERT    ALLOWED       Schema owner: the rule applies to employee accounts
+       178 IGIRANEZA_ADMIN  igira_o4s37m8    scrupulous       13-DEC-2026 09:10:35 Sun 13-DEC-2026  AUDIT_LOG        INSERT    ALLOWED       Schema owner: the rule applies to employee accounts
+       177 IGIRANEZA_ADMIN  igira_o4s37m8    scrupulous       13-DEC-2026 09:10:35 Sun 13-DEC-2026  ALERTS           INSERT    ALLOWED       Schema owner: the rule applies to employee accounts
+
+20 rows selected. 
+
+
+DB_USER            ATTEMPTS    ALLOWED     DENIED
+---------------- ---------- ---------- ----------
+TANKWATCH_CLERK          20          6         14
+IGIRANEZA_ADMIN         176        176          0
+
+
+TABLE_NAME       OPERATION     DENIED
+---------------- --------- ----------
+TRIPS            INSERT             6
+ALERTS           UPDATE             2
+DRIVE_READINGS   INSERT             2
+TANK_READINGS    DELETE             2
+VEHICLES         UPDATE             2
+
+
+REASON                                                       DENIED
+-------------------------------------------------------- ----------
+Closed day: a weekday                                            10
+Closed day: public holiday: New Year holiday                      4
+
+no rows selected
+
+DAY       RESULT    ATTEMPTS
+--------- ------- ----------
+13-DEC-26 ALLOWED        182
+13-DEC-26 DENIED          14
+
+
+HOLIDAY_D DAY_NAME HOLIDAY_NAME          
+--------- -------- ----------------------
+01-JAN-27 Fri      New Year's Day        
+02-JAN-27 Sat      New Year holiday      

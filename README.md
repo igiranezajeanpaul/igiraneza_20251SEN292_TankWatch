@@ -198,6 +198,37 @@ Test T03 is the only one that keeps its change: it closes the alert on vehicle 6
 2. `tests/00_compile_check.sql`, then `01` to `04`
 3. `plsql/analytics/run_analytics.sql`
 
+## Phase VI – Advanced Programming and Auditing
+
+Employees cannot insert, update or delete on weekdays, or on public holidays of the upcoming month. The rule covers all nine business tables. The schema owner, `igiraneza_admin`, keeps loading and maintaining data at any time; every other account counts as an employee.
+
+| Part | Objects |
+|---|---|
+| Calendar and log | `holidays` (Rwanda public holidays, loaded a month ahead), `dml_audit_log` (user, OS user, host, time, date checked, table, operation, ALLOWED or DENIED, reason, rows) |
+| Day check | `fn_restricted_day` says whether a day is a weekday or a holiday; `fn_rule_date` returns today, or a test date the owner has set |
+| Rule checker | `tankwatch_rules`: logs every attempt in an autonomous transaction, then blocks the change with a clear message |
+| Triggers | 8 simple statement-level triggers, a compound trigger on `drive_readings` that also records the row count, and a lock that makes the log append-only |
+| Access control | roles `tankwatch_employee_role` and `tankwatch_viewer_role`, users `tankwatch_clerk` and `tankwatch_viewer`, profile `tankwatch_staff` |
+| SQL injection | `fn_table_rows` and `pr_audit_search`: bind variables for values, fixed lists for names that cannot be bound |
+
+### Results
+
+All 39 checks passed: 21 for the rule and 18 for security. On a Monday the clerk's INSERT, UPDATE and DELETE were denied, and so were changes on the New Year holiday, which falls on a Saturday. Weekend inserts went through. All 10 of the clerk's attempts reached the log, including the 7 denied ones that were rolled back. The viewer and the clerk were blocked from everything outside their roles, and every injection attempt failed.
+
+SQL Trace compared the same job done two ways: scanning trips one at a time against the Phase V bulk scan. The bulk scan made 149 recursive calls instead of 2,994 and finished in about 0.03 s instead of 0.28 s. Both raised the same 26 alerts.
+
+- [Phase VI report with answers and screenshots](docs/phase6_report.pdf)
+- TKPROF output: [`trace/tkprof_row_by_row.txt`](trace/tkprof_row_by_row.txt), [`trace/tkprof_bulk.txt`](trace/tkprof_bulk.txt)
+- Audit log queries: [`queries/audit_log_queries.sql`](queries/audit_log_queries.sql)
+- Screenshots: `screenshots/p6_*.png`
+
+### Running order
+
+1. `plsql/install_phase6.sql`, as `igiraneza_admin`
+2. `tests/05_test_rule_triggers.sql`, then `tests/06_test_security.sql`
+3. `trace/trace_transactions.sql`, then `trace/run_tkprof.bat`
+4. `queries/audit_log_queries.sql`
+
 ## Repository
 
 ```
@@ -215,22 +246,27 @@ Test T03 is the only one that keeps its change: it closes the alert on vehicle 6
 │   ├── ddl/              Phase IV: tables, constraints, indexes, views
 │   ├── dml/              Phase IV: staging tables, SQL*Loader files, cleaning, load
 │   └── tests/            Phase IV: constraint, cascade and validation tests
-├── queries/              Phase IV test queries
+├── queries/              Phase IV test queries and Phase VI audit log queries
 ├── plsql/
 │   ├── packages/         Phase V: tankwatch_pkg spec and body
 │   ├── functions/        Phase V: calculation, validation and lookup functions
 │   ├── procedures/       Phase V: procedures that save trips, readings and refuels
 │   ├── analytics/        Phase V: window-function analyses
-│   ├── install_all.sql   Creates every PL/SQL object in order
+│   ├── triggers/         Phase VI: holidays, change log, rule functions, package and triggers
+│   ├── security/         Phase VI: roles, users, profile and safe dynamic SQL
+│   ├── install_all.sql   Creates every Phase V PL/SQL object in order
+│   ├── install_phase6.sql  Creates every Phase VI object in order
 │   └── README.md         Design answers, naming and findings
-├── tests/                Phase V test scripts, test_results.md and the recorded output in results/
+├── tests/                Phase V and VI test scripts, test_results.md and the recorded output in results/
+├── trace/                Phase VI: trace script, TKPROF batch file and TKPROF output
 ├── docs/
 │   ├── business_process/ Phase I business process diagram and explanation (PDF)
 │   ├── design/           Normalization, logical and physical ERD, Data Modeler design, data dictionary
+│   ├── phase6_report.pdf Phase VI report
 │   ├── proposal/         Project proposal (PDF)
 │   ├── presentation/     Phase 0 presentation (PDF)
 │   └── research/         Research log
-└── screenshots/          Evidence from Phases III to V, plus SQL*Loader logs
+└── screenshots/          Evidence from Phases III to VI, plus SQL*Loader logs
 ```
 
 ## References

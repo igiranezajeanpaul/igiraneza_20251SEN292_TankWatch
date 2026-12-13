@@ -1,0 +1,52 @@
+
+PDB_NAME                         RUN_BY            
+-------------------------------- ------------------
+MON_20251SEN292_IGIRANEZA_T_DB   IGIRANEZA_ADMIN   
+
+Connected.
+
+Session altered.
+
+
+Session altered.
+
+
+Session altered.
+
+A (row by row): trips checked 214, alerts raised 26
+
+
+PL/SQL procedure successfully completed.
+
+
+Session altered.
+
+
+TRACE_FILE_A                                                          
+----------------------------------------------------------------------
+C:\APP\diag\rdbms\orcl\orcl\trace\orcl_ora_32920_TW_ROW.trc
+
+Connected.
+
+Session altered.
+
+
+Session altered.
+
+
+Session altered.
+
+B (bulk): trips checked 124, alerts raised 26
+
+
+PL/SQL procedure successfully completed.
+
+
+Session altered.
+
+
+TRACE_FILE_B                                                          
+----------------------------------------------------------------------
+C:\APP\diag\rdbms\orcl\orcl\trace\orcl_ora_31060_TW_BULK.trc
+
+Connection created by CONNECT script command disconnected

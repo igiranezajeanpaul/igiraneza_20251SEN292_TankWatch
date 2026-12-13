@@ -1,0 +1,136 @@
+Connected.
+
+PDB_NAME                         RUN_BY             REAL_DATE             
+-------------------------------- ------------------ ----------------------
+MON_20251SEN292_IGIRANEZA_T_DB   IGIRANEZA_ADMIN    Sun 13-DEC-2026 09:04 
+
+
+OBJECT_NAME                OBJECT_TYPE   STATUS  
+-------------------------- ------------- --------
+FN_RESTRICTED_DAY          FUNCTION      VALID   
+FN_RULE_DATE               FUNCTION      VALID   
+FN_TABLE_ROWS              FUNCTION      VALID   
+TANKWATCH_RULES            PACKAGE       VALID   
+TANKWATCH_RULES            PACKAGE BODY  VALID   
+PR_AUDIT_SEARCH            PROCEDURE     VALID   
+TRG_ALERTS_RULE            TRIGGER       VALID   
+TRG_AUDIT_LOG_RULE         TRIGGER       VALID   
+TRG_DML_AUDIT_LOG_LOCK     TRIGGER       VALID   
+TRG_DRIVE_READINGS_RULE    TRIGGER       VALID   
+TRG_ENGINES_RULE           TRIGGER       VALID   
+TRG_REFUELS_RULE           TRIGGER       VALID   
+TRG_SIMULATED_EVENTS_RULE  TRIGGER       VALID   
+TRG_TANK_READINGS_RULE     TRIGGER       VALID   
+TRG_TRIPS_RULE             TRIGGER       VALID   
+TRG_VEHICLES_RULE          TRIGGER       VALID   
+
+16 rows selected. 
+
+
+PL/SQL procedure successfully completed.
+
+H01  | Sun 13-DEC-2026  | expected: allowed                       | actual: allowed                       | PASS
+H02  | Mon 14-DEC-2026  | expected: a weekday                     | actual: a weekday                     | PASS
+H03  | Fri 18-DEC-2026  | expected: a weekday                     | actual: a weekday                     | PASS
+H04  | Fri 25-DEC-2026  | expected: public holiday: Christmas Day | actual: public holiday: Christmas Day | PASS
+H05  | Sat 26-DEC-2026  | expected: public holiday: Boxing Day    | actual: public holiday: Boxing Day    | PASS
+H06  | Sat 02-JAN-2027  | expected: public holiday: New Year holid| actual: public holiday: New Year holid| PASS
+H07  | Sun 03-JAN-2027  | expected: allowed                       | actual: allowed                       | PASS
+H08  | Sat 09-JAN-2027  | expected: allowed                       | actual: allowed                       | PASS
+
+
+PL/SQL procedure successfully completed.
+
+
+CHECKED_ON   UPCOMING_FROM UPCOMING_TO  HOLIDAYS_IN_UPCOMING_MONTH                                  
+------------ ------------- ------------ ------------------------------------------------------------
+13-DEC-2026  01-JAN-2027   31-JAN-2027  01-JAN New Year's Day, 02-JAN New Year holiday              
+31-DEC-2026  01-JAN-2027   31-JAN-2027  01-JAN New Year's Day, 02-JAN New Year holiday              
+31-JAN-2027  01-FEB-2027   28-FEB-2027  01-FEB Heroes' Day                                          
+
+Connected.
+
+PDB_NAME                         RUN_BY            
+-------------------------------- ------------------
+MON_20251SEN292_IGIRANEZA_T_DB   TANKWATCH_CLERK   
+
+R01  | INSERT trips on the real date (Sunday 13 Dec 2026)  | expected: ALLOWED | actual: ALLOWED | PASS
+
+
+PL/SQL procedure successfully completed.
+
+Connected.
+
+PL/SQL procedure successfully completed.
+
+Connected.
+D01  | INSERT trips on Monday 14 Dec 2026                  | expected: DENIED  | actual: DENIED  | PASS
+     message: ORA-20020: Not allowed: INSERT on TRIPS is blocked on Monday 14 December 2026 (a weekday). Employees can change data on Saturdays and Sundays that are not public holidays. This attempt was recorded as audit 12.
+D02  | UPDATE vehicles on Monday 14 Dec 2026               | expected: DENIED  | actual: DENIED  | PASS
+     message: ORA-20020: Not allowed: UPDATE on VEHICLES is blocked on Monday 14 December 2026 (a weekday). Employees can change data on Saturdays and Sundays that are not public holidays. This attempt was recorded as audit 13.
+D03  | DELETE tank_readings on Monday 14 Dec 2026          | expected: DENIED  | actual: DENIED  | PASS
+     message: ORA-20020: Not allowed: DELETE on TANK_READINGS is blocked on Monday 14 December 2026 (a weekday). Employees can change data on Saturdays and Sundays that are not public holidays. This attempt was recorded as audit 14.
+D04  | INSERT drive_readings (compound trigger) on Monday  | expected: DENIED  | actual: DENIED  | PASS
+     message: ORA-20020: Not allowed: INSERT on DRIVE_READINGS is blocked on Monday 14 December 2026 (a weekday). Employees can change data on Saturdays and Sundays that are not public holidays. This attempt was recorded as audit 15.
+D05  | INSERT through owner's pr_register_trip on Monday   | expected: DENIED  | actual: DENIED  | PASS
+     message: ORA-20099: The trip could not be saved: ORA-20020: Not allowed: INSERT on TRIPS is blocked on Monday 14 December 2026 (a weekday). Employees can change data on Saturdays and Sundays that are not public holidays. This attempt was
+recorded as audit 16.
+ORA-06512: at "IGIRANEZA_ADMIN.TANKWATCH_RULES", line 59
+ORA-06512: at "IGIRANEZA_ADMIN.TRG_TRIPS_RULE", line 5
+ORA-04088: error during execution of trigger 'IGIRANEZA_ADMIN.TRG_TRIPS_RULE'
+
+
+PL/SQL procedure successfully completed.
+
+Connected.
+
+PL/SQL procedure successfully completed.
+
+Connected.
+P01  | INSERT trips on Saturday 2 Jan 2027 (holiday)       | expected: DENIED  | actual: DENIED  | PASS
+     message: ORA-20020: Not allowed: INSERT on TRIPS is blocked on Saturday 2 January 2027 (public holiday: New Year holiday). Employees can change data on Saturdays and Sundays that are not public holidays. This attempt was recorded as audit 17.
+P02  | UPDATE alerts on Saturday 2 Jan 2027 (holiday)      | expected: DENIED  | actual: DENIED  | PASS
+     message: ORA-20020: Not allowed: UPDATE on ALERTS is blocked on Saturday 2 January 2027 (public holiday: New Year holiday). Employees can change data on Saturdays and Sundays that are not public holidays. This attempt was recorded as audit 18.
+
+
+PL/SQL procedure successfully completed.
+
+Connected.
+
+PL/SQL procedure successfully completed.
+
+Connected.
+S01  | INSERT trips on Sunday 3 Jan 2027                   | expected: ALLOWED | actual: ALLOWED | PASS
+S02  | INSERT 3 drive_readings on Sunday (compound trigger) | expected: ALLOWED | actual: ALLOWED | PASS
+
+
+PL/SQL procedure successfully completed.
+
+Connected.
+
+PL/SQL procedure successfully completed.
+
+
+  AUDIT_ID DB_USER          ACTION_TIME          RULE_DATE        TABLE_NAME       OPERATION RESULT   ROWS REASON                                                  
+---------- ---------------- -------------------- ---------------- ---------------- --------- ------- ----- --------------------------------------------------------
+        11 TANKWATCH_CLERK  13-DEC-2026 09:04:07 Sun 13-DEC-2026  TRIPS            INSERT    ALLOWED       Weekend day that is not a public holiday                
+        12 TANKWATCH_CLERK  13-DEC-2026 09:04:07 Mon 14-DEC-2026  TRIPS            INSERT    DENIED        Closed day: a weekday                                   
+        13 TANKWATCH_CLERK  13-DEC-2026 09:04:07 Mon 14-DEC-2026  VEHICLES         UPDATE    DENIED        Closed day: a weekday                                   
+        14 TANKWATCH_CLERK  13-DEC-2026 09:04:07 Mon 14-DEC-2026  TANK_READINGS    DELETE    DENIED        Closed day: a weekday                                   
+        15 TANKWATCH_CLERK  13-DEC-2026 09:04:07 Mon 14-DEC-2026  DRIVE_READINGS   INSERT    DENIED        Closed day: a weekday                                   
+        16 TANKWATCH_CLERK  13-DEC-2026 09:04:07 Mon 14-DEC-2026  TRIPS            INSERT    DENIED        Closed day: a weekday                                   
+        17 TANKWATCH_CLERK  13-DEC-2026 09:04:08 Sat 02-JAN-2027  TRIPS            INSERT    DENIED        Closed day: public holiday: New Year holiday            
+        18 TANKWATCH_CLERK  13-DEC-2026 09:04:08 Sat 02-JAN-2027  ALERTS           UPDATE    DENIED        Closed day: public holiday: New Year holiday            
+        19 TANKWATCH_CLERK  13-DEC-2026 09:04:08 Sun 03-JAN-2027  TRIPS            INSERT    ALLOWED       Weekend day that is not a public holiday                
+        20 TANKWATCH_CLERK  13-DEC-2026 09:04:08 Sun 03-JAN-2027  DRIVE_READINGS   INSERT    ALLOWED     3 Weekend day that is not a public holiday                
+
+10 rows selected. 
+
+A01  | every clerk attempt is in the log (10 attempts)      | expected: 10      | actual: 10      | PASS
+A02  | denied attempts kept after their rollback           | expected: 7       | actual: 7       | PASS
+A03  | compound trigger counted the rows of its statement  | expected: 3       | actual: 3       | PASS
+
+
+PL/SQL procedure successfully completed.
+
+Connection created by CONNECT script command disconnected

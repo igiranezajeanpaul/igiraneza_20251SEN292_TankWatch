@@ -1,0 +1,103 @@
+Connected.
+
+PDB_NAME                         RUN_BY            
+-------------------------------- ------------------
+MON_20251SEN292_IGIRANEZA_T_DB   IGIRANEZA_ADMIN   
+
+
+USERNAME           ACCOUNT_STATUS PROFILE         
+------------------ -------------- ----------------
+IGIRANEZA_ADMIN    OPEN           DEFAULT         
+TANKWATCH_CLERK    OPEN           TANKWATCH_STAFF 
+TANKWATCH_VIEWER   OPEN           TANKWATCH_STAFF 
+
+
+GRANTEE                  TABLE_NAME       PRIVILEGES                    
+------------------------ ---------------- ------------------------------
+TANKWATCH_EMPLOYEE_ROLE  ALERTS           INSERT, SELECT, UPDATE        
+TANKWATCH_EMPLOYEE_ROLE  AUDIT_LOG        SELECT                        
+TANKWATCH_EMPLOYEE_ROLE  DRIVE_READINGS   DELETE, INSERT, SELECT, UPDATE
+TANKWATCH_EMPLOYEE_ROLE  ENGINES          DELETE, INSERT, SELECT, UPDATE
+TANKWATCH_EMPLOYEE_ROLE  FN_GET_TRIP_ID   EXECUTE                       
+TANKWATCH_EMPLOYEE_ROLE  HOLIDAYS         SELECT                        
+TANKWATCH_EMPLOYEE_ROLE  PR_RECORD_REFUEL EXECUTE                       
+TANKWATCH_EMPLOYEE_ROLE  PR_RECORD_TANK_R EXECUTE                       
+                         EADING                                         
+
+TANKWATCH_EMPLOYEE_ROLE  PR_REGISTER_TRIP EXECUTE                       
+TANKWATCH_EMPLOYEE_ROLE  REFUELS          DELETE, INSERT, SELECT, UPDATE
+TANKWATCH_EMPLOYEE_ROLE  SIMULATED_EVENTS DELETE, INSERT, SELECT, UPDATE
+TANKWATCH_EMPLOYEE_ROLE  TANK_READINGS    DELETE, INSERT, SELECT, UPDATE
+TANKWATCH_EMPLOYEE_ROLE  TRIPS            DELETE, INSERT, SELECT, UPDATE
+TANKWATCH_EMPLOYEE_ROLE  VEHICLES         DELETE, INSERT, SELECT, UPDATE
+TANKWATCH_VIEWER_ROLE    ALERTS           SELECT                        
+TANKWATCH_VIEWER_ROLE    AUDIT_LOG        SELECT                        
+TANKWATCH_VIEWER_ROLE    DRIVE_READINGS   SELECT                        
+TANKWATCH_VIEWER_ROLE    ENGINES          SELECT                        
+TANKWATCH_VIEWER_ROLE    REFUELS          SELECT                        
+TANKWATCH_VIEWER_ROLE    SIMULATED_EVENTS SELECT                        
+TANKWATCH_VIEWER_ROLE    TANK_READINGS    SELECT                        
+TANKWATCH_VIEWER_ROLE    TRIPS            SELECT                        
+TANKWATCH_VIEWER_ROLE    VEHICLES         SELECT                        
+
+23 rows selected. 
+
+Connected.
+
+PDB_NAME                         RUN_BY            
+-------------------------------- ------------------
+MON_20251SEN292_IGIRANEZA_T_DB   TANKWATCH_VIEWER  
+
+V01  | viewer reads trips                                     | expected: OK        | actual: OK        | PASS
+V02  | viewer inserts a trip                                  | expected: ORA-1031  | actual: ORA-1031  | PASS
+     message: ORA-01031: insufficient privileges
+V03  | viewer deletes alerts                                  | expected: ORA-1031  | actual: ORA-1031  | PASS
+     message: ORA-01031: insufficient privileges
+V04  | viewer reads the change log                            | expected: ORA-942   | actual: ORA-942   | PASS
+     message: ORA-00942: table or view does not exist
+
+
+PL/SQL procedure successfully completed.
+
+Connected.
+
+PDB_NAME                         RUN_BY            
+-------------------------------- ------------------
+MON_20251SEN292_IGIRANEZA_T_DB   TANKWATCH_CLERK   
+
+C01  | clerk adds a holiday to unlock a day                   | expected: ORA-1031  | actual: ORA-1031  | PASS
+     message: ORA-01031: insufficient privileges
+C02  | clerk deletes alert history                            | expected: ORA-1031  | actual: ORA-1031  | PASS
+     message: ORA-01031: insufficient privileges
+C03  | clerk reads the change log                             | expected: ORA-942   | actual: ORA-942   | PASS
+     message: ORA-00942: table or view does not exist
+C04  | clerk moves the test clock to a Sunday                 | expected: ORA-6550  | actual: ORA-6550  | PASS
+     message: ORA-06550: line 1, column 7:
+PLS-00201: identifier 'IGIRANEZA_ADMIN.TANKWATCH_RULES' must be declared
+
+
+PL/SQL procedure successfully completed.
+
+Connected.
+L01  | owner deletes a denied attempt from the log            | expected: ORA-20021 | actual: ORA-20021 | PASS
+     message: ORA-20021: The audit log cannot be changed or deleted. It keeps every attempt as it happened.
+L02  | owner rewrites DENIED as ALLOWED                       | expected: ORA-20021 | actual: ORA-20021 | PASS
+     message: ORA-20021: The audit log cannot be changed or deleted. It keeps every attempt as it happened.
+
+
+PL/SQL procedure successfully completed.
+
+attack text: NOBODY' OR '1'='1   (rows in the log: 10)
+I01  | unsafe concatenated query, attack text                 | expected: all rows (bad)    | actual: all rows (bad)    | PASS
+I02  | pr_audit_search, same attack text (bind variable)      | expected: 0 rows            | actual: 0 rows            | PASS
+I03  | pr_audit_search, normal use: clerk, denied             | expected: some rows         | actual: some rows         | PASS
+I04  | fn_table_rows, normal use: trips                       | expected: 443               | actual: 443               | PASS
+I05  | fn_table_rows, UNION attack on the table name          | expected: ORA-20030         | actual: ORA-20030         | PASS
+I06  | fn_table_rows, second statement in the table name      | expected: ORA-20030         | actual: ORA-20030         | PASS
+I07  | pr_audit_search, attack in the sort column             | expected: ORA-20031         | actual: ORA-20031         | PASS
+I08  | holidays table still there after the attacks           | expected: 6                 | actual: 6                 | PASS
+
+
+PL/SQL procedure successfully completed.
+
+Connection created by CONNECT script command disconnected

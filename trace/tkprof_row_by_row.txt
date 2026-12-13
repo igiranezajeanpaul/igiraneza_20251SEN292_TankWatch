@@ -1,0 +1,584 @@
+
+TKPROF: Release 21.0.0.0.0 - Development on Sun Dec 13 09:12:27 2026
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: C:\APP\diag\rdbms\orcl\orcl\trace\orcl_ora_32920_TW_ROW.trc
+Sort options: prsela  exeela  fchela  
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+DECLARE
+  l_raised  PLS_INTEGER := 0;
+  l_checked PLS_INTEGER := 0;
+BEGIN
+  DELETE FROM audit_log
+  WHERE  alert_id IN (SELECT alert_id FROM alerts WHERE alert_type = 'FUEL_DROP');
+  DELETE FROM alerts WHERE alert_type = 'FUEL_DROP';
+  FOR r IN (SELECT t.trip_id
+            FROM   trips t
+            WHERE  EXISTS (SELECT 1 FROM tank_readings p WHERE p.trip_id = t.trip_id AND p.reading_point = 'PARKED')
+            AND    EXISTS (SELECT 1 FROM tank_readings s WHERE s.trip_id = t.trip_id AND s.reading_point = 'SETTLED')
+            ORDER  BY t.vehicle_id, t.start_time, t.ved_trip_no) LOOP
+    tankwatch_pkg.scan_trip(r.trip_id, l_raised);
+    l_checked := l_checked + 1;
+  END LOOP;
+  DBMS_OUTPUT.PUT_LINE('A (row by row): trips checked ' || l_checked || ', alerts raised ' || l_raised);
+  ROLLBACK;
+END;
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.11       0.10          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.11       0.10          0          0          0           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+********************************************************************************
+
+SQL ID: fbqfxswvp4sr3 Plan Hash: 41800015
+
+INSERT INTO AUDIT_LOG (ALERT_ID, OLD_STATUS, NEW_STATUS) 
+VALUES
+ (:B3 , :B2 , :B1 )
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute     52      0.02       0.03          0          1        371          52
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       53      0.02       0.03          0          1        371          52
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  LOAD TABLE CONVENTIONAL  AUDIT_LOG (cr=5 pr=0 pw=0 time=1430 us starts=1)
+         1          1          1   SEQUENCE  AUDIT_LOG_SEQ (cr=1 pr=0 pw=0 time=225 us starts=1)
+
+********************************************************************************
+
+SQL ID: f1dr4unn8vtkz Plan Hash: 4163201175
+
+INSERT INTO DML_AUDIT_LOG (DB_USER, OS_USER, CLIENT_HOST, RULE_DATE, 
+  TABLE_NAME, OPERATION, RESULT, REASON) 
+VALUES
+ (SYS_CONTEXT('USERENV', 'SESSION_USER'), SYS_CONTEXT('USERENV', 'OS_USER'), 
+  SYS_CONTEXT('USERENV', 'HOST'), :B5 , :B4 , :B3 , :B2 , :B1 ) RETURNING 
+  AUDIT_ID INTO :O0 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute     80      0.02       0.02          0          1        651          80
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       81      0.02       0.02          0          1        651          80
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 2)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  LOAD TABLE CONVENTIONAL  DML_AUDIT_LOG (cr=2 pr=0 pw=0 time=740 us starts=1)
+         1          1          1   SEQUENCE  DML_AUDIT_LOG_SEQ (cr=1 pr=0 pw=0 time=545 us starts=1)
+
+********************************************************************************
+
+SQL ID: fs6tgsbwwkh75 Plan Hash: 1151592242
+
+SELECT R.LEVEL_L 
+FROM
+ TRIPS CUR JOIN TRIPS PRV ON PRV.VEHICLE_ID = CUR.VEHICLE_ID JOIN 
+  TANK_READINGS R ON R.TRIP_ID = PRV.TRIP_ID AND R.READING_POINT = :B1 WHERE 
+  CUR.TRIP_ID = :B2 AND (PRV.START_TIME < CUR.START_TIME OR (PRV.START_TIME = 
+  CUR.START_TIME AND PRV.VED_TRIP_NO < CUR.VED_TRIP_NO)) ORDER BY 
+  PRV.START_TIME DESC, PRV.VED_TRIP_NO DESC FETCH FIRST 1 ROW ONLY
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute    214      0.00       0.01          0          0          0           0
+Fetch      214      0.00       0.01          0       1987          0         124
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total      429      0.01       0.02          0       1987          0         124
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  VIEW  (cr=5 pr=0 pw=0 time=318 us starts=1 cost=6 size=48 card=1)
+         0          0          0   WINDOW SORT PUSHED RANK (cr=5 pr=0 pw=0 time=289 us starts=1 cost=6 size=71 card=1)
+         0          0          0    HASH JOIN  (cr=5 pr=0 pw=0 time=175 us starts=1 cost=5 size=71 card=1)
+         0          0          0     NESTED LOOPS  (cr=5 pr=0 pw=0 time=168 us starts=1 cost=5 size=71 card=1)
+         0          0          0      NESTED LOOPS  (cr=5 pr=0 pw=0 time=164 us starts=1 cost=5 size=71 card=2)
+         0          0          0       STATISTICS COLLECTOR  (cr=5 pr=0 pw=0 time=161 us starts=1)
+         0          0          0        NESTED LOOPS  (cr=5 pr=0 pw=0 time=152 us starts=1 cost=4 size=112 card=2)
+         1          1          1         TABLE ACCESS BY INDEX ROWID TRIPS (cr=2 pr=0 pw=0 time=70 us starts=1 cost=1 size=28 card=1)
+         1          1          1          INDEX UNIQUE SCAN PK_TRIPS (cr=1 pr=0 pw=0 time=38 us starts=1 cost=0 size=0 card=1)(object id 75733)
+         0          0          0         TABLE ACCESS BY INDEX ROWID BATCHED TRIPS (cr=3 pr=0 pw=0 time=75 us starts=1 cost=3 size=56 card=2)
+         1          1          1          INDEX RANGE SCAN UQ_TRIPS_VEHICLE_TRIP (cr=2 pr=0 pw=0 time=60 us starts=1 cost=1 size=0 card=3)(object id 75734)
+         0          0          0       INDEX UNIQUE SCAN UQ_TANK_READINGS_TRIP_POINT (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=0 card=1)(object id 75737)
+         0          0          0      TABLE ACCESS BY INDEX ROWID TANK_READINGS (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=15 card=1)
+         0          0          0     TABLE ACCESS FULL TANK_READINGS (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=15 card=1)
+
+********************************************************************************
+
+SQL ID: 64kp9f7t86ub4 Plan Hash: 4065039833
+
+INSERT INTO ALERTS (TRIP_ID, REFUEL_ID, ALERT_TYPE, STATUS, MISSING_LITRES) 
+VALUES
+ (:B5 , :B4 , :B3 , :B2 , :B1 ) RETURNING ALERT_ID INTO :O0 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute     26      0.01       0.01          0          1        238          26
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       27      0.01       0.01          0          1        238          26
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  LOAD TABLE CONVENTIONAL  ALERTS (cr=5 pr=0 pw=0 time=2139 us starts=1)
+         1          1          1   SEQUENCE  ALERTS_SEQ (cr=1 pr=0 pw=0 time=337 us starts=1)
+
+********************************************************************************
+
+SQL ID: b8bg694r4psb4 Plan Hash: 1098348500
+
+DELETE FROM AUDIT_LOG 
+WHERE
+ ALERT_ID IN (SELECT ALERT_ID FROM ALERTS WHERE ALERT_TYPE = 'FUEL_DROP')
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.01          0          7        267          52
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.01          0          7        267          52
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  DELETE  AUDIT_LOG (cr=7 pr=0 pw=0 time=13478 us starts=1)
+        52         52         52   MERGE JOIN  (cr=7 pr=0 pw=0 time=312 us starts=1 cost=6 size=1976 card=52)
+        53         53         53    INDEX FULL SCAN IDX_AUDIT_LOG_ALERT_ID (cr=1 pr=0 pw=0 time=64 us starts=1 cost=1 size=1540 card=70)(object id 75772)
+        52         52         52    SORT JOIN (cr=6 pr=0 pw=0 time=138 us starts=53 cost=4 size=416 card=26)
+        26         26         26     TABLE ACCESS FULL ALERTS (cr=6 pr=0 pw=0 time=51 us starts=1 cost=3 size=416 card=26)
+
+********************************************************************************
+
+SQL ID: 8ggw94h7mvxd7 Plan Hash: 0
+
+COMMIT
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute     80      0.00       0.00          0          0         80           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       81      0.00       0.00          0          0         80           0
+
+Misses in library cache during parse: 0
+Parsing user id: 108     (recursive depth: 2)
+********************************************************************************
+
+SQL ID: 4b47whs6kw125 Plan Hash: 1399268301
+
+SELECT MAX(CASE WHEN READING_POINT = :B3 THEN LEVEL_L END), MAX(CASE WHEN 
+  READING_POINT = :B2 THEN LEVEL_L END) 
+FROM
+ TANK_READINGS WHERE TRIP_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute    214      0.00       0.00          0          0          0           0
+Fetch      214      0.00       0.00          0        643          0         214
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total      429      0.00       0.00          0        643          0         214
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=3 pr=0 pw=0 time=57 us starts=1)
+         3          3          3   TABLE ACCESS BY INDEX ROWID BATCHED TANK_READINGS (cr=3 pr=0 pw=0 time=41 us starts=1 cost=3 size=45 card=3)
+         3          3          3    INDEX RANGE SCAN UQ_TANK_READINGS_TRIP_POINT (cr=2 pr=0 pw=0 time=25 us starts=1 cost=2 size=0 card=3)(object id 75737)
+
+********************************************************************************
+
+SQL ID: 1u6hr2ba4q6cw Plan Hash: 1142946028
+
+SELECT COUNT(*) 
+FROM
+ ALERTS WHERE TRIP_ID = :B2 AND ALERT_TYPE = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute    214      0.00       0.00          0          0          0           0
+Fetch      214      0.00       0.00          0        223          0         214
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total      429      0.00       0.00          0        223          0         214
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=1 pr=0 pw=0 time=46 us starts=1)
+         0          0          0   TABLE ACCESS BY INDEX ROWID BATCHED ALERTS (cr=1 pr=0 pw=0 time=32 us starts=1 cost=2 size=17 card=1)
+         0          0          0    INDEX RANGE SCAN IDX_ALERTS_TRIP_ID (cr=1 pr=0 pw=0 time=26 us starts=1 cost=1 size=0 card=1)(object id 75771)
+
+********************************************************************************
+
+SQL ID: d2agt4pyjw47u Plan Hash: 1031952750
+
+SELECT * 
+FROM
+ REFUELS WHERE TRIP_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute    214      0.00       0.00          0          0          0           0
+Fetch      214      0.00       0.00          0        244          0          30
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total      429      0.01       0.00          0        244          0          30
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  TABLE ACCESS BY INDEX ROWID REFUELS (cr=1 pr=0 pw=0 time=17 us starts=1 cost=1 size=28 card=1)
+         0          0          0   INDEX UNIQUE SCAN UQ_REFUELS_TRIP_ID (cr=1 pr=0 pw=0 time=13 us starts=1 cost=0 size=0 card=1)(object id 75739)
+
+********************************************************************************
+
+SQL ID: 4x1jv4twrj3uw Plan Hash: 2804355014
+
+SELECT TRIP_ID 
+FROM
+ TRIPS WHERE TRIP_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute    214      0.00       0.00          0          0          0           0
+Fetch      214      0.00       0.00          0        214          0         214
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total      429      0.00       0.00          0        214          0         214
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  INDEX UNIQUE SCAN PK_TRIPS (cr=1 pr=0 pw=0 time=15 us starts=1 cost=0 size=4 card=1)(object id 75733)
+
+********************************************************************************
+
+SQL ID: f5n7dhsfyytru Plan Hash: 279123614
+
+SELECT TEST_DATE 
+FROM
+ RULE_TEST_CLOCK WHERE CLOCK_ID = 1
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute     80      0.00       0.00          0          0          0           0
+Fetch       80      0.00       0.00          0        160          0          80
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total      161      0.00       0.00          0        160          0          80
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 2)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  TABLE ACCESS BY INDEX ROWID RULE_TEST_CLOCK (cr=2 pr=0 pw=0 time=28 us starts=1 cost=1 size=22 card=1)
+         1          1          1   INDEX UNIQUE SCAN PK_RULE_TEST_CLOCK (cr=1 pr=0 pw=0 time=12 us starts=1 cost=1 size=0 card=1)(object id 75806)
+
+********************************************************************************
+
+SQL ID: 8sst43uk9rk8q Plan Hash: 0
+
+ROLLBACK
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          6       1051           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          6       1051           0
+
+Misses in library cache during parse: 0
+Parsing user id: 108     (recursive depth: 1)
+********************************************************************************
+
+SQL ID: f91hdxf5q1pqq Plan Hash: 0
+
+SAVEPOINT SP_SCAN_TRIP
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute    214      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total      215      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 108     (recursive depth: 1)
+********************************************************************************
+
+SQL ID: drcnta5cz7f9z Plan Hash: 1565258751
+
+DELETE FROM ALERTS 
+WHERE
+ ALERT_TYPE = 'FUEL_DROP'
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          6        210          26
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          6        210          26
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  DELETE  ALERTS (cr=6 pr=0 pw=0 time=744 us starts=1)
+        26         26         26   TABLE ACCESS FULL ALERTS (cr=6 pr=0 pw=0 time=78 us starts=1 cost=3 size=1118 card=26)
+
+********************************************************************************
+
+SQL ID: cu9ju1ngn1kuf Plan Hash: 2306788133
+
+SELECT T.TRIP_ID 
+FROM
+ TRIPS T WHERE EXISTS (SELECT 1 FROM TANK_READINGS P WHERE P.TRIP_ID = 
+  T.TRIP_ID AND P.READING_POINT = 'PARKED') AND EXISTS (SELECT 1 FROM 
+  TANK_READINGS S WHERE S.TRIP_ID = T.TRIP_ID AND S.READING_POINT = 'SETTLED')
+   ORDER BY T.VEHICLE_ID, T.START_TIME, T.VED_TRIP_NO
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        3      0.00       0.00          0         38          0         214
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        5      0.00       0.00          0         38          0         214
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+       214        214        214  SORT ORDER BY (cr=38 pr=0 pw=0 time=832 us starts=1 cost=4 size=2184 card=52)
+       214        214        214   NESTED LOOPS SEMI (cr=38 pr=0 pw=0 time=1174 us starts=1 cost=3 size=2184 card=52)
+       214        214        214    NESTED LOOPS SEMI (cr=22 pr=0 pw=0 time=848 us starts=1 cost=3 size=4681 card=151)
+       443        443        443     TABLE ACCESS FULL TRIPS (cr=6 pr=0 pw=0 time=279 us starts=1 cost=3 size=8860 card=443)
+       214        214        214     INDEX UNIQUE SCAN UQ_TANK_READINGS_TRIP_POINT (cr=16 pr=0 pw=0 time=229 us starts=443 cost=0 size=11 card=1)(object id 75737)
+       214        214        214    INDEX UNIQUE SCAN UQ_TANK_READINGS_TRIP_POINT (cr=16 pr=0 pw=0 time=96 us starts=214 cost=0 size=11 card=1)(object id 75737)
+
+********************************************************************************
+
+SQL ID: bm2084apu30a2 Plan Hash: 2359947305
+
+SELECT COUNT(*) 
+FROM
+ ALERTS WHERE REFUEL_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute     30      0.00       0.00          0          0          0           0
+Fetch       30      0.00       0.00          0         30          0          30
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       61      0.00       0.00          0         30          0          30
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=1 pr=0 pw=0 time=27 us starts=1)
+         0          0          0   INDEX UNIQUE SCAN UQ_ALERTS_REFUEL_ID (cr=1 pr=0 pw=0 time=15 us starts=1 cost=0 size=2 card=1)(object id 75741)
+
+********************************************************************************
+
+declare
+    l_line varchar2(32767);
+    l_done number;
+    l_buffer varchar2(32767) := '';
+    l_lengthbuffer number := 0;
+    l_lengthline number := 0;
+begin 
+  loop 
+    dbms_output.get_line( l_line, l_done ); 
+    if (l_buffer is null) then 
+      l_lengthbuffer := 0; 
+    else 
+      l_lengthbuffer := length(l_buffer); 
+    end if; 
+    if (l_line is null) then 
+      l_lengthline := 0; 
+    else 
+      l_lengthline := length(l_line); 
+    end if; 
+  exit when l_lengthbuffer + l_lengthline > :maxbytes OR l_lengthbuffer + l_lengthline > 32767 OR l_done = 1; 
+  l_buffer := l_buffer || l_line || chr(10); 
+    end loop; 
+    :done := l_done; 
+    :buffer := l_buffer; 
+    :line := l_line; 
+end;
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        2      0.00       0.00          0          0          0           0
+Execute      2      0.00       0.00          0          0          0           2
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        4      0.00       0.00          0          0          0           2
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+********************************************************************************
+
+SQL ID: 0pgs023t72bmb Plan Hash: 0
+
+ALTER SESSION SET SQL_TRACE = FALSE
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 108  
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        4      0.00       0.00          0          0          0           0
+Execute      4      0.11       0.10          0          0          0           3
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        8      0.11       0.10          0          0          0           3
+
+Misses in library cache during parse: 1
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse       17      0.00       0.00          0          0          0           0
+Execute   1794      0.11       0.16          0        180       3188         394
+Fetch     1183      0.01       0.02          0       3539          0        1120
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total     2994      0.13       0.18          0       3719       3188        1514
+
+Misses in library cache during parse: 0
+
+   19  user  SQL statements in session.
+    1  internal SQL statements in session.
+   20  SQL statements in session.
+********************************************************************************
+Trace file: C:\APP\diag\rdbms\orcl\orcl\trace\orcl_ora_32920_TW_ROW.trc
+Trace file compatibility: 12.2.0.0
+Sort options: prsela  exeela  fchela  
+       1  session in tracefile.
+      19  user  SQL statements in trace file.
+       1  internal SQL statements in trace file.
+      20  SQL statements in trace file.
+      20  unique SQL statements in trace file.
+    5085  lines in trace file.
+       0  elapsed seconds in trace file.
+
+

@@ -1,0 +1,25 @@
+F01  | fn_missing_litres normal: 20.00 down to 9.65            | expected: 10.35          | actual: 10.35          | PASS
+F02  | fn_missing_litres edge: level did not change            | expected: 0              | actual: 0              | PASS
+F03  | fn_missing_litres edge: level went up (refuel)          | expected: -5             | actual: -5             | PASS
+F04  | fn_missing_litres invalid: a level is missing           | expected: ORA-20002      | actual: ORA-20002      | PASS
+     message: ORA-20002: Both tank levels are needed to work out missing litres.
+F05  | fn_validate_refuel normal: 10 to 40, claim 30           | expected: OK             | actual: OK             | PASS
+F06  | fn_validate_refuel edge: filled to exactly 50 L         | expected: OK             | actual: OK             | PASS
+F07  | fn_validate_refuel edge: 50.01 L, just over the tank    | expected: REJECTED       | actual: REJECTED       | PASS
+     message: The level after refuelling (50.01 L) is more than the tank holds (50 L).
+F08  | fn_validate_refuel invalid: level went down             | expected: REJECTED       | actual: REJECTED       | PASS
+     message: The level after refuelling must be higher than the level before.
+F09  | fn_validate_refuel invalid: claimed 0 litres            | expected: REJECTED       | actual: REJECTED       | PASS
+     message: Claimed litres must be more than zero.
+F10  | fn_validate_refuel invalid: trip does not exist         | expected: REJECTED       | actual: REJECTED       | PASS
+     message: Trip 999999 does not exist.
+F11  | fn_get_trip_id normal: vehicle 132, trip 1702           | expected: 57             | actual: 57             | PASS
+F12  | fn_get_trip_id invalid: unknown trip number             | expected: ORA-20001      | actual: ORA-20001      | PASS
+     message: ORA-20001: Vehicle 132 has no trip number 999999.
+F13  | fn_get_trip_id invalid: no vehicle given                | expected: ORA-20001      | actual: ORA-20001      | PASS
+     message: ORA-20001: Vehicle (none) has no trip number 1702.
+F14  | fn_vehicle_loss_l normal: vehicle 132                   | expected: 10.35          | actual: 10.35          | PASS
+F15  | fn_vehicle_loss_l edge: vehicle 8 has no alerts         | expected: 0              | actual: 0              | PASS
+F16  | fn_vehicle_loss_l invalid: vehicle does not exist       | expected: ORA-20008      | actual: ORA-20008      | PASS
+     message: ORA-20008: Vehicle 999999 does not exist.
+F17  | fn_vehicle_loss_l called from SQL: vehicles with loss   | expected: 14             | actual: 14             | PASS

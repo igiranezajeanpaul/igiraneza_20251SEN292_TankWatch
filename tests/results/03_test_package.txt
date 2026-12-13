@@ -1,0 +1,35 @@
+K01  | scan_trip edge: first trip, nothing to compare with     | expected: none / 0       | actual: none / 0       | PASS
+K02  | scan_trip normal: 28 L at end, 20 L next morning        | expected: CONFIRMED 8    | actual: CONFIRMED 8    | PASS
+K03  | scan_trip normal: parked on a slope, back after moving  | expected: CLEARED 5      | actual: CLEARED 5      | PASS
+K04  | scan_trip edge: drop of exactly 3.00 L (the limit)      | expected: none           | actual: none           | PASS
+K05  | scan_trip edge: drop of 3.01 L, just over the limit     | expected: CONFIRMED 3.01 | actual: CONFIRMED 3.01 | PASS
+K06  | scan_trip normal: 42 L pumped, 50 L claimed             | expected: CONFIRMED 8    | actual: CONFIRMED 8    | PASS
+K07  | scan_trip IN OUT: alerts counted across calls           | expected: 4              | actual: 4              | PASS
+K08  | scan_trip edge: trip checked twice, no duplicate alert  | expected: 1 / 4          | actual: 1 / 4          | PASS
+K09  | scan_trip history: two audit rows for the new alert     | expected: ->SUSPECTED, SUSPECTED>CONFIRMED | actual: ->SUSPECTED, SUSPECTED>CONFIRMED | PASS
+K10  | scan_trip invalid: trip does not exist                  | expected: ORA-20001      | actual: ORA-20001      | PASS
+     message: ORA-20001: Trip 999999 does not exist.
+K11  | scan_trip invalid: trip has no tank readings yet        | expected: ORA-20002      | actual: ORA-20002      | PASS
+     message: ORA-20002: Trip 456 needs a PARKED and a SETTLED reading before it can be checked.
+Rollback complete.
+
+K12  | scan_all_trips normal: trips checked / alerts raised    | expected: 124 / 26       | actual: 124 / 26       | PASS
+K13  | scan_all_trips: confirmed / cleared, same as Phase IV   | expected: 14 / 12        | actual: 14 / 12        | PASS
+K14  | scan_all_trips: alerts on the same 26 trips as before   | expected: 26             | actual: 26             | PASS
+K15  | scan_all_trips: history rows written with FORALL        | expected: 52             | actual: 52             | PASS
+K16  | scan_all_trips edge: run again straight away            | expected: 98 / 0         | actual: 98 / 0         | PASS
+Rollback complete.
+
+R01  | resolve_alert normal: keep CONFIRMED and close          | expected: Alert 1 closed as CONFIRMED. | actual: Alert 1 closed as CONFIRMED. | PASS
+R02  | resolve_alert edge: status unchanged, no history row    | expected: closed / 0     | actual: closed / 0     | PASS
+R03  | resolve_alert normal: CONFIRMED changed to CLEARED      | expected: CLEARED / 1    | actual: CLEARED / 1    | PASS
+R04  | resolve_alert edge: status typed as ' cleared '         | expected: Alert 3 closed as CLEARED. | actual: Alert 3 closed as CLEARED. | PASS
+R05  | resolve_alert invalid: status CLOSED                    | expected: ORA-20006      | actual: ORA-20006      | PASS
+     message: ORA-20006: An alert can only be closed as CONFIRMED or CLEARED.
+R06  | resolve_alert invalid: alert does not exist             | expected: ORA-20004      | actual: ORA-20004      | PASS
+     message: ORA-20004: Alert 999999 does not exist.
+R07  | resolve_alert invalid: alert already closed             | expected: ORA-20005      | actual: ORA-20005      | PASS
+     message: ORA-20005: Alert 1 was already closed on 13-DEC-2026 06:07.
+R08  | resolve_alert invalid: note of 401 characters           | expected: ORA-20009      | actual: ORA-20009      | PASS
+     message: ORA-20009: The note is too long. Please shorten it. Nothing was changed.
+Rollback complete.

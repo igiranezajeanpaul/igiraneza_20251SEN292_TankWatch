@@ -1,0 +1,9 @@
+     message: ORA-20009: The note is too long. Please shorten it. Nothing was changed.
+T01  | failed resolve_alert leaves the alert as it was         | expected: CONFIRMED / open / 2 history rows | actual: CONFIRMED / open / 2 history rows | PASS
+
+     message: ORA-20003: The level after refuelling must be higher than the level before.
+T02  | unit of three steps fails on step 3, all undone         | expected: 0 trips / 0 readings | actual: 0 trips / 0 readings | PASS
+
+     message: Alert 26 closed as CONFIRMED. Committed.
+Rollback complete.
+T03  | committed resolve_alert survives a ROLLBACK             | expected: CONFIRMED / closed | actual: CONFIRMED / closed | PASS

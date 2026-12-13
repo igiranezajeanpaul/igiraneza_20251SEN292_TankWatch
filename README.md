@@ -158,7 +158,7 @@ VED has no fuel tank data, so `simulate_week.py` creates tank readings, refuels 
 
 ### What the tests showed about the rule
 
-All 14 planted thefts and all 9 overstated refuels were caught. Of the 15 planted slope drops, 13 were not confirmed and 2 were confirmed by mistake. Both of those trips also had a refuel. When a vehicle refuels during the stop, the rule compares against the level just before refuelling. That level was read while the car was still on the slope, so the drop looks real. A fix for Phase V or VI is to wait for the settled level before trusting a refuel reading.
+All 14 planted thefts and all 9 overstated refuels were caught, and no slope drop was confirmed on its own. Of the 15 planted slope drops, 12 were raised as suspected and then cleared once the car moved. One (vehicle 307, trip 1219) was never suspected, because the car was refuelled before it parked on the slope. The last 2 (vehicle 259, trip 1025 and vehicle 500, trip 1353) were confirmed, but a theft was also planted on each of those stops, so the confirmation is correct. The validation query counts trips rather than causes, which is why it shows 2 slope trips with a confirmed alert.
 
 ### Running order
 
@@ -168,6 +168,35 @@ All 14 planted thefts and all 9 overstated refuels were caught. Of the 15 plante
 4. `database/tests/08` to `10`, and `queries/test_queries.sql`
 
 All scripts run as `igiraneza_admin` on `mon_20251sen292_igiraneza_t_db`. Column details are in the [data dictionary](docs/design/data_dictionary.md). The screenshots are in [`screenshots/`](screenshots/), named after the script they come from.
+
+## Phase V – PL/SQL Development
+
+The detection rule now lives in PL/SQL instead of one-off SQL. Everything is in [`plsql/`](plsql/), and [`plsql/README.md`](plsql/README.md) answers the eight design questions.
+
+| Type | Objects |
+|---|---|
+| Package | `tankwatch_pkg`: shared constants and error codes, public `scan_trip`, `scan_all_trips` and `resolve_alert`, private `write_audit`, `prev_end_level` and `raise_alert` |
+| Functions | `fn_missing_litres` (calculation), `fn_validate_refuel` (validation), `fn_get_trip_id` (lookup), `fn_vehicle_loss_l` (calculation) |
+| Procedures | `pr_register_trip` (IN, OUT), `pr_record_tank_reading` (IN), `pr_record_refuel` (IN, IN OUT, OUT) |
+| Cursor and bulk | `scan_all_trips` fetches with BULK COLLECT in batches of 100 and inserts alerts and history with FORALL |
+| Window functions | LAG, RANK, RATIO_TO_REPORT, running SUM, and AVG and COUNT over each vehicle |
+
+The 3-litre limit, the statuses and the error codes are constants in the package spec, so nothing is typed twice. No subprogram commits. Each one sets a savepoint and rolls back to it if a step fails, and the calling program decides when to commit.
+
+### Results
+
+All nine objects compiled VALID, and all 64 test cases passed: 17 for the functions, 20 for the procedures, 24 for the package and 3 for transactions. The package found the same thing as the Phase IV SQL: 124 trips checked, 14 fuel drops confirmed and 12 cleared, on the same 26 trips. Running it a second time raised no duplicates. A failed `resolve_alert` left the alert exactly as it was.
+
+Test T03 is the only one that keeps its change: it closes the alert on vehicle 607, trip 419 as CONFIRMED and commits.
+
+- [Test results, expected against actual](tests/test_results.md)
+- Screenshots: `screenshots/p5_*.png`, each showing the PDB name
+
+### Running order
+
+1. `plsql/install_all.sql`
+2. `tests/00_compile_check.sql`, then `01` to `04`
+3. `plsql/analytics/run_analytics.sql`
 
 ## Repository
 
@@ -187,13 +216,21 @@ All scripts run as `igiraneza_admin` on `mon_20251sen292_igiraneza_t_db`. Column
 │   ├── dml/              Phase IV: staging tables, SQL*Loader files, cleaning, load
 │   └── tests/            Phase IV: constraint, cascade and validation tests
 ├── queries/              Phase IV test queries
+├── plsql/
+│   ├── packages/         Phase V: tankwatch_pkg spec and body
+│   ├── functions/        Phase V: calculation, validation and lookup functions
+│   ├── procedures/       Phase V: procedures that save trips, readings and refuels
+│   ├── analytics/        Phase V: window-function analyses
+│   ├── install_all.sql   Creates every PL/SQL object in order
+│   └── README.md         Design answers, naming and findings
+├── tests/                Phase V test scripts, test_results.md and the recorded output in results/
 ├── docs/
 │   ├── business_process/ Phase I business process diagram and explanation (PDF)
 │   ├── design/           Normalization, logical and physical ERD, Data Modeler design, data dictionary
 │   ├── proposal/         Project proposal (PDF)
 │   ├── presentation/     Phase 0 presentation (PDF)
 │   └── research/         Research log
-└── screenshots/          Evidence from Phase III and Phase IV, plus SQL*Loader logs
+└── screenshots/          Evidence from Phases III to V, plus SQL*Loader logs
 ```
 
 ## References

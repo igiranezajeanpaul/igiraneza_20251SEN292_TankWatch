@@ -3,6 +3,9 @@
 -- Group: mon
 -- Project: TankWatch (vehicle fuel theft detection)
 
+SET VERIFY OFF
+ACCEPT admin_password CHAR PROMPT 'Password for igiraneza_admin: ' HIDE
+
 -- Two ways of doing the same job, each traced into its own file.
 -- Transaction A (TW_ROW):  scan the trips one at a time with tankwatch_pkg.scan_trip.
 -- Transaction B (TW_BULK): scan them all at once with tankwatch_pkg.scan_all_trips (BULK COLLECT and FORALL).
@@ -20,7 +23,7 @@ COLUMN trace_file_b FORMAT A70
 
 SELECT SYS_CONTEXT('USERENV', 'CON_NAME') AS pdb_name, USER AS run_by FROM dual;
 
-CONNECT igiraneza_admin/igiraneza@//localhost:1521/mon_20251sen292_igiraneza_t_db
+CONNECT igiraneza_admin/&&admin_password@//localhost:1521/mon_20251sen292_igiraneza_t_db
 SET SERVEROUTPUT ON SIZE UNLIMITED
 
 ALTER SESSION SET TRACEFILE_IDENTIFIER = 'TW_ROW';
@@ -53,7 +56,7 @@ ALTER SESSION SET SQL_TRACE = FALSE;
 
 SELECT value AS trace_file_a FROM v$diag_info WHERE name = 'Default Trace File';
 
-CONNECT igiraneza_admin/igiraneza@//localhost:1521/mon_20251sen292_igiraneza_t_db
+CONNECT igiraneza_admin/&&admin_password@//localhost:1521/mon_20251sen292_igiraneza_t_db
 SET SERVEROUTPUT ON SIZE UNLIMITED
 
 ALTER SESSION SET TRACEFILE_IDENTIFIER = 'TW_BULK';

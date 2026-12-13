@@ -1,0 +1,22 @@
+Connected.
+
+PDB_NAME                         RUN_BY
+-------------------------------- ------------------
+MON_20251SEN292_IGIRANEZA_T_DB   TANKWATCH_BI
+
+B01  | read the alerts view                              | expected: OK        | actual: OK        | PASS
+B02  | read the change-attempts view                     | expected: OK        | actual: OK        | PASS
+B03  | read the trips table directly                     | expected: ORA-942   | actual: ORA-942   | PASS
+     message: ORA-00942: table or view does not exist
+B04  | insert a trip                                     | expected: ORA-942   | actual: ORA-942   | PASS
+     message: ORA-00942: table or view does not exist
+B05  | close alerts through the view                     | expected: ORA-1031  | actual: ORA-1031  | PASS
+     message: ORA-01031: insufficient privileges
+B06  | call the alert procedure                          | expected: ORA-6550  | actual: ORA-6550  | PASS
+     message: ORA-06550: line 1, column 45:
+PLS-00201: identifier 'IGIRANEZA_ADMIN.TANKWATCH_PKG' must be declared
+
+
+PL/SQL procedure successfully completed.
+
+Connection created by CONNECT script command disconnected

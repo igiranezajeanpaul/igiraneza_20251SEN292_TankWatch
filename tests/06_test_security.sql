@@ -3,6 +3,11 @@
 -- Group: mon
 -- Project: TankWatch (vehicle fuel theft detection)
 
+SET VERIFY OFF
+ACCEPT admin_password CHAR PROMPT 'Password for igiraneza_admin: ' HIDE
+ACCEPT clerk_password CHAR PROMPT 'Password for tankwatch_clerk: ' HIDE
+ACCEPT viewer_password CHAR PROMPT 'Password for tankwatch_viewer: ' HIDE
+
 -- Access control, the append-only log and SQL injection.
 
 SET SERVEROUTPUT ON SIZE UNLIMITED
@@ -36,7 +41,7 @@ COLUMN holidays_in_upcoming_month FORMAT A60
 COLUMN holiday_name FORMAT A22
 COLUMN day_name FORMAT A8
 
-CONNECT igiraneza_admin/igiraneza@//localhost:1521/mon_20251sen292_igiraneza_t_db
+CONNECT igiraneza_admin/&&admin_password@//localhost:1521/mon_20251sen292_igiraneza_t_db
 
 SELECT SYS_CONTEXT('USERENV', 'CON_NAME') AS pdb_name, USER AS run_by FROM dual;
 
@@ -51,7 +56,7 @@ GROUP  BY grantee, table_name
 ORDER  BY grantee, table_name;
 
 -- Part 1: the viewer can read but not change anything.
-CONNECT tankwatch_viewer/Viewer2026@//localhost:1521/mon_20251sen292_igiraneza_t_db
+CONNECT tankwatch_viewer/&&viewer_password@//localhost:1521/mon_20251sen292_igiraneza_t_db
 SET SERVEROUTPUT ON SIZE UNLIMITED
 SELECT SYS_CONTEXT('USERENV', 'CON_NAME') AS pdb_name, USER AS run_by FROM dual;
 
@@ -86,7 +91,7 @@ END;
 /
 
 -- Part 2: the clerk cannot touch the holiday list, the alert history, the log or the test clock.
-CONNECT tankwatch_clerk/Clerk2026@//localhost:1521/mon_20251sen292_igiraneza_t_db
+CONNECT tankwatch_clerk/&&clerk_password@//localhost:1521/mon_20251sen292_igiraneza_t_db
 SET SERVEROUTPUT ON SIZE UNLIMITED
 SELECT SYS_CONTEXT('USERENV', 'CON_NAME') AS pdb_name, USER AS run_by FROM dual;
 
@@ -121,7 +126,7 @@ END;
 /
 
 -- Part 3: the log is append-only, even for the owner.
-CONNECT igiraneza_admin/igiraneza@//localhost:1521/mon_20251sen292_igiraneza_t_db
+CONNECT igiraneza_admin/&&admin_password@//localhost:1521/mon_20251sen292_igiraneza_t_db
 SET SERVEROUTPUT ON SIZE UNLIMITED
 
 DECLARE

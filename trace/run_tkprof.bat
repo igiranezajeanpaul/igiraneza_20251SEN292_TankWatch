@@ -4,7 +4,8 @@ REM Student ID: 20251SEN292
 REM Group: mon
 REM Project: TankWatch (vehicle fuel theft detection)
 cd /d "%~dp0"
-set CONN=igiraneza_admin/igiraneza@//localhost:1521/mon_20251sen292_igiraneza_t_db
+set /p PW=Password for igiraneza_admin: 
+set CONN=igiraneza_admin/%PW%@//localhost:1521/mon_20251sen292_igiraneza_t_db
 for /f "usebackq delims=" %%D in (`sqlplus -s %CONN% @diag_dir.sql`) do set TRC=%%D
 echo Trace folder: %TRC%
 for /f "delims=" %%F in ('dir /b /od "%TRC%\*TW_ROW*.trc"') do set ROWFILE=%%F

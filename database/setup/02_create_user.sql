@@ -3,6 +3,9 @@
 -- Group: mon
 -- Project: TankWatch (vehicle fuel theft detection)
 
+SET VERIFY OFF
+ACCEPT admin_password CHAR PROMPT 'Password for igiraneza_admin: ' HIDE
+
 SET ECHO ON
 SET LINESIZE 200
 SET PAGESIZE 100
@@ -10,14 +13,14 @@ SET PAGESIZE 100
 ALTER SESSION SET CONTAINER = mon_20251sen292_igiraneza_t_db;
 SHOW CON_NAME
 
-ALTER USER igiraneza_admin IDENTIFIED BY igiraneza ACCOUNT UNLOCK;
+ALTER USER igiraneza_admin IDENTIFIED BY "&&admin_password" ACCOUNT UNLOCK;
 GRANT DBA TO igiraneza_admin;
 GRANT CREATE SESSION TO igiraneza_admin;
 
 EXEC DBMS_XDB_CONFIG.SETHTTPSPORT(5592);
 SELECT DBMS_XDB_CONFIG.GETHTTPSPORT AS em_https_port FROM dual;
 
-CONNECT igiraneza_admin/igiraneza@//localhost:1521/mon_20251sen292_igiraneza_t_db
+CONNECT igiraneza_admin/&&admin_password@//localhost:1521/mon_20251sen292_igiraneza_t_db
 
 SHOW USER
 SHOW CON_NAME

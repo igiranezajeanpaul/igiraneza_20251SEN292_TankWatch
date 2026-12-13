@@ -3,11 +3,15 @@
 -- Group: mon
 -- Project: TankWatch (vehicle fuel theft detection)
 
+SET VERIFY OFF
+ACCEPT clerk_password CHAR PROMPT 'Password for tankwatch_clerk: ' HIDE
+ACCEPT viewer_password CHAR PROMPT 'Password for tankwatch_viewer: ' HIDE
+
 -- Who can do what. Privileges go to roles, and users get roles, so access is changed in one place.
 --   igiraneza_admin   owner: builds, loads and maintains the schema
 --   tankwatch_clerk   employee: reads and changes fleet data, inside the weekday and holiday rule
 --   tankwatch_viewer  read only: for reporting
--- The passwords below are for this lab PDB only.
+-- The two passwords are asked for when the script runs, so none is stored here.
 
 CREATE PROFILE tankwatch_staff LIMIT
   FAILED_LOGIN_ATTEMPTS 5
@@ -61,12 +65,12 @@ GRANT SELECT ON simulated_events TO tankwatch_viewer_role;
 
 -- Nobody but the owner gets dml_audit_log, rule_test_clock or tankwatch_rules.
 
-CREATE USER tankwatch_clerk IDENTIFIED BY Clerk2026
+CREATE USER tankwatch_clerk IDENTIFIED BY "&&clerk_password"
   DEFAULT TABLESPACE tankwatch_data
   TEMPORARY TABLESPACE tankwatch_temp
   PROFILE tankwatch_staff;
 
-CREATE USER tankwatch_viewer IDENTIFIED BY Viewer2026
+CREATE USER tankwatch_viewer IDENTIFIED BY "&&viewer_password"
   DEFAULT TABLESPACE tankwatch_data
   TEMPORARY TABLESPACE tankwatch_temp
   PROFILE tankwatch_staff;

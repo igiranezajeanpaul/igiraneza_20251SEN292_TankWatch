@@ -3,6 +3,10 @@
 -- Group: mon
 -- Project: TankWatch (vehicle fuel theft detection)
 
+SET VERIFY OFF
+ACCEPT admin_password CHAR PROMPT 'Password for igiraneza_admin: ' HIDE
+ACCEPT clerk_password CHAR PROMPT 'Password for tankwatch_clerk: ' HIDE
+
 -- Tests for the weekday and holiday rule. The admin moves the test clock, the clerk tries the changes.
 -- Real date of the first test run: Sunday 13 December 2026.
 -- Test dates: Monday 14 Dec 2026 (weekday), Saturday 2 Jan 2027 (New Year holiday), Sunday 3 Jan 2027.
@@ -38,7 +42,7 @@ COLUMN holidays_in_upcoming_month FORMAT A60
 COLUMN holiday_name FORMAT A22
 COLUMN day_name FORMAT A8
 
-CONNECT igiraneza_admin/igiraneza@//localhost:1521/mon_20251sen292_igiraneza_t_db
+CONNECT igiraneza_admin/&&admin_password@//localhost:1521/mon_20251sen292_igiraneza_t_db
 SET SERVEROUTPUT ON SIZE UNLIMITED
 
 SELECT SYS_CONTEXT('USERENV', 'CON_NAME') AS pdb_name, USER AS run_by,
@@ -86,7 +90,7 @@ FROM  (SELECT DATE '2026-12-13' AS day FROM dual
        UNION ALL SELECT DATE '2027-01-31' FROM dual) d;
 
 -- Part 2: real clock. Today is a Sunday and not a holiday, so the clerk's insert goes through.
-CONNECT tankwatch_clerk/Clerk2026@//localhost:1521/mon_20251sen292_igiraneza_t_db
+CONNECT tankwatch_clerk/&&clerk_password@//localhost:1521/mon_20251sen292_igiraneza_t_db
 
 SET SERVEROUTPUT ON SIZE UNLIMITED
 SELECT SYS_CONTEXT('USERENV', 'CON_NAME') AS pdb_name, USER AS run_by FROM dual;
@@ -119,10 +123,10 @@ END;
 /
 
 -- Part 3: Monday 14 December 2026, a weekday.
-CONNECT igiraneza_admin/igiraneza@//localhost:1521/mon_20251sen292_igiraneza_t_db
+CONNECT igiraneza_admin/&&admin_password@//localhost:1521/mon_20251sen292_igiraneza_t_db
 EXEC tankwatch_rules.set_test_date(DATE '2026-12-14')
 
-CONNECT tankwatch_clerk/Clerk2026@//localhost:1521/mon_20251sen292_igiraneza_t_db
+CONNECT tankwatch_clerk/&&clerk_password@//localhost:1521/mon_20251sen292_igiraneza_t_db
 SET SERVEROUTPUT ON SIZE UNLIMITED
 
 DECLARE
@@ -166,10 +170,10 @@ END;
 /
 
 -- Part 4: Saturday 2 January 2027, a weekend day that is a public holiday.
-CONNECT igiraneza_admin/igiraneza@//localhost:1521/mon_20251sen292_igiraneza_t_db
+CONNECT igiraneza_admin/&&admin_password@//localhost:1521/mon_20251sen292_igiraneza_t_db
 EXEC tankwatch_rules.set_test_date(DATE '2027-01-02')
 
-CONNECT tankwatch_clerk/Clerk2026@//localhost:1521/mon_20251sen292_igiraneza_t_db
+CONNECT tankwatch_clerk/&&clerk_password@//localhost:1521/mon_20251sen292_igiraneza_t_db
 SET SERVEROUTPUT ON SIZE UNLIMITED
 
 DECLARE
@@ -203,10 +207,10 @@ END;
 /
 
 -- Part 5: Sunday 3 January 2027, a weekend day with no holiday.
-CONNECT igiraneza_admin/igiraneza@//localhost:1521/mon_20251sen292_igiraneza_t_db
+CONNECT igiraneza_admin/&&admin_password@//localhost:1521/mon_20251sen292_igiraneza_t_db
 EXEC tankwatch_rules.set_test_date(DATE '2027-01-03')
 
-CONNECT tankwatch_clerk/Clerk2026@//localhost:1521/mon_20251sen292_igiraneza_t_db
+CONNECT tankwatch_clerk/&&clerk_password@//localhost:1521/mon_20251sen292_igiraneza_t_db
 SET SERVEROUTPUT ON SIZE UNLIMITED
 
 DECLARE
@@ -234,7 +238,7 @@ END;
 /
 
 -- Part 6: back to the real date, and read the log as the admin.
-CONNECT igiraneza_admin/igiraneza@//localhost:1521/mon_20251sen292_igiraneza_t_db
+CONNECT igiraneza_admin/&&admin_password@//localhost:1521/mon_20251sen292_igiraneza_t_db
 SET SERVEROUTPUT ON SIZE UNLIMITED
 EXEC tankwatch_rules.set_test_date(NULL)
 

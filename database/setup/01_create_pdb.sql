@@ -5,6 +5,7 @@
 
 SET ECHO ON
 SET VERIFY OFF
+ACCEPT admin_password CHAR PROMPT 'Password for igiraneza_admin: ' HIDE
 SET LINESIZE 200
 SET PAGESIZE 100
 
@@ -18,7 +19,7 @@ WHERE  con_id = 2
 AND    ROWNUM = 1;
 
 CREATE PLUGGABLE DATABASE mon_20251sen292_igiraneza_t_db
-  ADMIN USER igiraneza_admin IDENTIFIED BY igiraneza
+  ADMIN USER igiraneza_admin IDENTIFIED BY "&&admin_password"
   ROLES = (DBA)
   CREATE_FILE_DEST = '&oradata';
 

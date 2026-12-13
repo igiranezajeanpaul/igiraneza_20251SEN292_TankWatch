@@ -1,0 +1,30 @@
+{
+  "name": "TankWatch",
+  "dataColors": ["#4F7A45", "#B07A3A", "#A8443C", "#3D5A6C", "#8DA77F", "#D4A66E", "#C98179", "#7E97A6"],
+  "background": "#FFFFFF",
+  "foreground": "#1F2A22",
+  "tableAccent": "#4F7A45",
+  "good": "#4F7A45",
+  "neutral": "#B07A3A",
+  "bad": "#A8443C",
+  "textClasses": {
+    "title": { "fontFace": "Cambria", "fontSize": 13, "color": "#1F2A22" },
+    "header": { "fontFace": "Cambria", "fontSize": 12, "color": "#1F2A22" },
+    "label": { "fontFace": "Calibri", "fontSize": 10, "color": "#3A4A3E" },
+    "callout": { "fontFace": "Cambria", "fontSize": 30, "color": "#24382A" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#F6F8F4" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#D6DED2" } }, "radius": 6 }],
+        "title": [{ "fontFamily": "Cambria", "fontColor": { "solid": { "color": "#24382A" } } }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }]
+      }
+    }
+  }
+}
